@@ -327,7 +327,27 @@ async function dragRowAboveRowByGrip(
           if (!el) return "null";
           return `${el.tagName}[${el.getAttribute("aria-label") ?? ""}]${(el.textContent ?? "").slice(0, 10)}`;
         };
-        return { scrollY: Math.round(window.scrollY), rows, start: at(sx, sy), end: at(ex, ey) };
+        const above: string[] = [];
+        let node: Element | null = list;
+        while (node && node !== document.body) {
+          let sib = node.previousElementSibling;
+          while (sib) {
+            const r = sib.getBoundingClientRect();
+            if (r.height > 0)
+              above.push(
+                `${sib.tagName}[${sib.getAttribute("aria-label") ?? sib.getAttribute("role") ?? ""}]${(sib.textContent ?? "").slice(0, 14)}@${Math.round(r.top)}+${Math.round(r.height)}`,
+              );
+            sib = sib.previousElementSibling;
+          }
+          node = node.parentElement;
+        }
+        return {
+          scrollY: Math.round(window.scrollY),
+          rows,
+          above,
+          start: at(sx, sy),
+          end: at(ex, ey),
+        };
       },
       [startX, startY, endX, endY],
     );
