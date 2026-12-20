@@ -33,6 +33,22 @@ export async function withStartupSync(page: Page, navigate: () => Promise<unknow
   }
 }
 
+/**
+ * 起動時遅延同期が 401 で終わり、ReauthBanner が表示されるまで待つ。
+ *
+ * 画面遷移を {@link withStartupSync} で包めない場面 (fixture のログイン後に UI 操作を
+ * 続けてからドラッグする golden-path など) で使う。e2e のユーザーは Google の
+ * provider token を持たないので、同期は必ず 401 になる前提。
+ *
+ * fixture (signedInPage) のログイン遷移では待たない。待つと events query の初回取得が
+ * テスト側の seed より先に終わり、seed した予定が画面に出なくなる spec があるため。
+ */
+export async function waitForReauthBanner(page: Page): Promise<void> {
+  await expect(page.getByRole("alert").filter({ hasText: REAUTH_BANNER_TEXT })).toBeVisible({
+    timeout: 20_000,
+  });
+}
+
 /** `page.reload()` してから起動時遅延同期の結果が画面に出るまで待つ。 */
 export async function reloadWithStartupSync(page: Page): Promise<void> {
   await withStartupSync(page, () => page.reload());
