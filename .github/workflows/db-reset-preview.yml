@@ -13,8 +13,10 @@ name: DB reset (preview)
 #
 # Trigger:
 # - pull_request (closed) で supabase/migrations/** を含む PR が閉じたとき (merge / discard 問わず)
-# - schedule で週次 (毎週日曜 00:00 UTC = 09:00 JST)
 # - workflow_dispatch (手動)
+#
+# 週次の schedule 実行は止めた (preview 用 Supabase project に接続できず毎週失敗していたため)。
+# 必要なら workflow_dispatch で手動実行する。
 #
 # secret は SUPABASE_PREVIEW_DB_URL のみ。本番 SUPABASE_DB_URL は本 workflow から参照しない。
 
@@ -23,9 +25,6 @@ on:
     types: [closed]
     paths:
       - "supabase/migrations/**"
-  schedule:
-    # 毎週日曜 00:00 UTC = 09:00 JST
-    - cron: "0 0 * * 0"
   workflow_dispatch:
 
 permissions:
