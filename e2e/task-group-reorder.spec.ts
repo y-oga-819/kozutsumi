@@ -126,73 +126,74 @@ test.describe("ADR-0041: 親バッジ起点のグループ並べ替え", () => {
     );
   });
 
-  test("グループ内の個別行ドラッグ (Grip 起点) は従来通り 1 行だけ動く", async ({
-    signedInPageWithProject: page,
-    projectName,
-    testUserId: userId,
-  }) => {
-    const admin = createAdminClient();
-    const { data: projRow } = await admin
-      .from("projects")
-      .select("id")
-      .eq("user_id", userId)
-      .eq("name", projectName)
-      .single();
-    const projectId = (projRow as { id: string }).id;
+  for (let rep = 0; rep < 30; rep++)
+    test(`グループ内の個別行ドラッグ (Grip 起点) は従来通り 1 行だけ動く #${rep}`, async ({
+      signedInPageWithProject: page,
+      projectName,
+      testUserId: userId,
+    }) => {
+      const admin = createAdminClient();
+      const { data: projRow } = await admin
+        .from("projects")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("name", projectName)
+        .single();
+      const projectId = (projRow as { id: string }).id;
 
-    const parent = await seedTask(admin, {
-      userId,
-      projectId,
-      title: "親P",
-      stackOrder: 0,
-      decomposeStatus: "decomposed",
+      const parent = await seedTask(admin, {
+        userId,
+        projectId,
+        title: "親P",
+        stackOrder: 0,
+        decomposeStatus: "decomposed",
+      });
+      await seedTask(admin, {
+        userId,
+        projectId,
+        title: "子c1",
+        stackOrder: 1,
+        parentTaskId: parent.id,
+      });
+      await seedTask(admin, {
+        userId,
+        projectId,
+        title: "子c2",
+        stackOrder: 2,
+        parentTaskId: parent.id,
+      });
+      await seedTask(admin, {
+        userId,
+        projectId,
+        title: "兄弟s",
+        stackOrder: 3,
+      });
+
+      await reloadWithStartupSync(page);
+      const stack = page.getByRole("list", { name: "タスクスタック" });
+      await expectVisibleOrder(stack, ["子c1", "子c2", "兄弟s"]);
+
+      // c2 の Grip を掴んで s の上へ単独ドラッグ → 期待: c1, s, c2 (グループ分断)
+      await dragRowAboveRowByGrip(page, "子c2", "兄弟s");
+
+      await pollVisibleOrder(
+        stack,
+        ["子c1", "兄弟s", "子c2"],
+        "個別行 (Grip) ドラッグは 1 行だけ動く",
+      );
+
+      // action_log: 単独ドラッグなので group_parent_id は付かない。
+      const c2Row = await getTaskByTitle(admin, userId, "子c2");
+      const log = await waitForActionLog(
+        admin,
+        userId,
+        (l) =>
+          l.action_type === "task_reordered" &&
+          (l.metadata as { task_id?: string }).task_id === c2Row.id,
+        { description: "task_reordered (c2 個別)" },
+      );
+      expect((log.metadata as { group_parent_id?: string }).group_parent_id).toBeUndefined();
     });
-    await seedTask(admin, {
-      userId,
-      projectId,
-      title: "子c1",
-      stackOrder: 1,
-      parentTaskId: parent.id,
-    });
-    await seedTask(admin, {
-      userId,
-      projectId,
-      title: "子c2",
-      stackOrder: 2,
-      parentTaskId: parent.id,
-    });
-    await seedTask(admin, {
-      userId,
-      projectId,
-      title: "兄弟s",
-      stackOrder: 3,
-    });
-
-    await reloadWithStartupSync(page);
-    const stack = page.getByRole("list", { name: "タスクスタック" });
-    await expectVisibleOrder(stack, ["子c1", "子c2", "兄弟s"]);
-
-    // c2 の Grip を掴んで s の上へ単独ドラッグ → 期待: c1, s, c2 (グループ分断)
-    await dragRowAboveRowByGrip(page, "子c2", "兄弟s");
-
-    await pollVisibleOrder(
-      stack,
-      ["子c1", "兄弟s", "子c2"],
-      "個別行 (Grip) ドラッグは 1 行だけ動く",
-    );
-
-    // action_log: 単独ドラッグなので group_parent_id は付かない。
-    const c2Row = await getTaskByTitle(admin, userId, "子c2");
-    const log = await waitForActionLog(
-      admin,
-      userId,
-      (l) =>
-        l.action_type === "task_reordered" &&
-        (l.metadata as { task_id?: string }).task_id === c2Row.id,
-      { description: "task_reordered (c2 個別)" },
-    );
-    expect((log.metadata as { group_parent_id?: string }).group_parent_id).toBeUndefined();
-  });
 });
 
 async function createTaskViaUI(page: Page, title: string, projectName: string): Promise<void> {
