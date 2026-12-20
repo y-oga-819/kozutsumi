@@ -2,6 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 
 import { createAdminClient, getTaskByTitle, seedTask, waitForActionLog } from "./db";
 import { expect, test } from "./fixtures";
+import { reloadWithStartupSync } from "./startup-sync";
 
 /**
  * Issue #67 🟥 / 🟧 / ADR 0001:
@@ -29,7 +30,7 @@ test.describe("DnD 並び替え (task_reordered + tasks.stack_order)", () => {
     for (let i = 0; i < titles.length; i++) {
       await seedTask(admin, { userId, projectId, title: titles[i], stackOrder: i });
     }
-    await page.reload();
+    await reloadWithStartupSync(page);
 
     const stack = page.getByRole("list", { name: "タスクスタック" });
     for (const t of titles) {
@@ -83,7 +84,7 @@ test.describe("DnD 並び替え (task_reordered + tasks.stack_order)", () => {
     for (let i = 0; i < titles.length; i++) {
       await seedTask(admin, { userId, projectId, title: titles[i], stackOrder: i });
     }
-    await page.reload();
+    await reloadWithStartupSync(page);
 
     const stack = page.getByRole("list", { name: "タスクスタック" });
     for (const t of titles) {

@@ -2,6 +2,7 @@ import { test as base, expect, type Page } from "@playwright/test";
 
 import { createAdminClient, findTestUserId, purgeUserData, requiredEnv } from "./db";
 import { getWorkerEmail } from "./users";
+import { withStartupSync } from "./startup-sync";
 
 /**
  * e2e 共通 fixture (ADR 0011)。
@@ -75,10 +76,13 @@ export const test = base.extend<Fixtures>({
     await expect(page.getByTestId("e2e-login-form")).toBeVisible();
     await page.getByTestId("e2e-login-email").fill(testEmail);
     await page.getByTestId("e2e-login-password").fill(password);
-    await page.getByTestId("e2e-login-submit").click();
-
     // hard nav (window.location.assign) で / に遷移するので load イベントが取れる。
-    await page.waitForURL((url) => url.pathname === "/", { timeout: 15_000 });
+    // 遷移先で走る起動時遅延同期の結果 (ReauthBanner) が出るまで待ち、
+    // 後からのレイアウトずれで DnD 系の座標計測が狂わないようにする (startup-sync.ts)。
+    await withStartupSync(page, async () => {
+      await page.getByTestId("e2e-login-submit").click();
+      await page.waitForURL((url) => url.pathname === "/", { timeout: 15_000 });
+    });
 
     await use(page);
   },

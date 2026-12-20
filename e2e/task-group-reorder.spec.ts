@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { createAdminClient, getTaskByTitle, seedTask, waitForActionLog } from "./db";
 import { expect, test } from "./fixtures";
+import { reloadWithStartupSync } from "./startup-sync";
 
 /**
  * Issue #172 / ADR-0040 / ADR-0041:
@@ -91,7 +92,7 @@ test.describe("ADR-0041: 親バッジ起点のグループ並べ替え", () => {
       stackOrder: 4,
     });
 
-    await page.reload();
+    await reloadWithStartupSync(page);
     const stack = page.getByRole("list", { name: "タスクスタック" });
     // 分断状態の visible 順を確認。
     await expectVisibleOrder(stack, ["子c1", "新N", "子c2", "兄弟s"]);
@@ -167,7 +168,7 @@ test.describe("ADR-0041: 親バッジ起点のグループ並べ替え", () => {
       stackOrder: 3,
     });
 
-    await page.reload();
+    await reloadWithStartupSync(page);
     const stack = page.getByRole("list", { name: "タスクスタック" });
     await expectVisibleOrder(stack, ["子c1", "子c2", "兄弟s"]);
 
