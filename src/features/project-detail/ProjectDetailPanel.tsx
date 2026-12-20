@@ -75,15 +75,15 @@ export function ProjectDetailPanel({
       role="dialog"
       aria-modal="true"
       aria-label="プロジェクト編集"
-      className="fixed inset-0 z-[230] flex flex-col"
+      className="fixed inset-0 z-230 flex flex-col"
     >
-      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-[4px]" />
+      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
       <div
-        className="relative mt-auto flex max-h-[85vh] animate-panel-slide-up flex-col rounded-t-2xl bg-bg-surface"
+        className="animate-panel-slide-up bg-bg-surface relative mt-auto flex max-h-[85vh] flex-col rounded-t-2xl"
         style={{ borderTop: `2px solid ${color}40` }}
       >
-        <div className="flex justify-center pb-1 pt-2.5">
-          <div className="h-[3px] w-8 rounded-[2px] bg-bg-divider" />
+        <div className="flex justify-center pt-2.5 pb-1">
+          <div className="bg-bg-divider h-[3px] w-8 rounded-[2px]" />
         </div>
 
         <div className="flex justify-end px-5 pt-1">
@@ -94,26 +94,26 @@ export function ProjectDetailPanel({
             type="button"
             onClick={handleDelete}
             disabled={pending}
-            className="rounded border border-accent-red/40 bg-transparent px-3 py-1 font-jp text-[10px] text-accent-red disabled:opacity-60"
+            className="border-accent-red/40 font-jp text-accent-red rounded-sm border bg-transparent px-3 py-1 text-[10px] disabled:opacity-60"
           >
             削除
           </button>
         </div>
 
-        <form onSubmit={submit} className="flex flex-col gap-3 px-5 pb-6 pt-2">
+        <form onSubmit={submit} className="flex flex-col gap-3 px-5 pt-2 pb-6">
           <label className="flex flex-col gap-1">
-            <span className="font-jp text-[10px] text-fg-weak">名前</span>
+            <span className="font-jp text-fg-weak text-[10px]">名前</span>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoFocus
-              className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+              className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
             />
           </label>
 
           <div className="flex flex-col gap-1">
-            <span className="font-jp text-[10px] text-fg-weak">色</span>
+            <span className="font-jp text-fg-weak text-[10px]">色</span>
             <div className="flex flex-wrap gap-2">
               {DEFAULT_COLORS.map((c) => (
                 <button
@@ -121,13 +121,13 @@ export function ProjectDetailPanel({
                   key={c}
                   onClick={() => setColor(c)}
                   className={`h-7 w-7 rounded-full transition-all ${
-                    color === c ? "ring-2 ring-offset-2 ring-offset-bg-primary" : ""
+                    color === c ? "ring-offset-bg-primary ring-2 ring-offset-2" : ""
                   }`}
                   style={{ background: c, boxShadow: color === c ? `0 0 0 2px ${c}` : undefined }}
                   aria-label={c}
                 />
               ))}
-              <label className="flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-bg-divider">
+              <label className="border-bg-divider flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border">
                 <input
                   type="color"
                   value={color}
@@ -138,7 +138,7 @@ export function ProjectDetailPanel({
             </div>
           </div>
 
-          <label className="flex items-center gap-2 font-jp text-[11px] text-fg-muted">
+          <label className="font-jp text-fg-muted flex items-center gap-2 text-[11px]">
             <input
               type="checkbox"
               checked={isPrimary}
@@ -150,7 +150,7 @@ export function ProjectDetailPanel({
           {error ? (
             <div
               role="alert"
-              className="rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red"
+              className="text-accent-red rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]"
             >
               {error}
             </div>
@@ -160,14 +160,14 @@ export function ProjectDetailPanel({
             <button
               type="button"
               onClick={onClose}
-              className="rounded border border-bg-divider bg-transparent px-3 py-1.5 font-jp text-[11px] text-fg-subtle"
+              className="border-bg-divider font-jp text-fg-subtle rounded-sm border bg-transparent px-3 py-1.5 text-[11px]"
             >
               キャンセル
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="rounded bg-accent-blue px-4 py-1.5 font-jp text-[11px] font-semibold text-fg-invert disabled:opacity-60"
+              className="bg-accent-blue font-jp text-fg-invert rounded-sm px-4 py-1.5 text-[11px] font-semibold disabled:opacity-60"
             >
               {pending ? "保存中..." : "保存"}
             </button>

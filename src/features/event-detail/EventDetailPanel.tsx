@@ -244,30 +244,30 @@ export function EventDetailPanel({
       role="dialog"
       aria-modal="true"
       aria-label="イベント詳細"
-      className="fixed inset-0 z-[200] flex flex-col"
+      className="fixed inset-0 z-200 flex flex-col"
     >
-      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-[4px]" />
+      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
       <div
-        className="relative mt-auto flex max-h-[85vh] animate-panel-slide-up flex-col rounded-t-2xl bg-bg-surface"
+        className="animate-panel-slide-up bg-bg-surface relative mt-auto flex max-h-[85vh] flex-col rounded-t-2xl"
         style={{
           borderTop: `2px solid ${evColor}40`,
         }}
       >
-        <div className="flex justify-center px-0 pb-1 pt-2.5">
-          <div className="h-[3px] w-8 rounded-[2px] bg-bg-divider" />
+        <div className="flex justify-center px-0 pt-2.5 pb-1">
+          <div className="bg-bg-divider h-[3px] w-8 rounded-[2px]" />
         </div>
 
         {!editing ? (
           <>
-            <div className="px-5 pb-3 pt-2">
+            <div className="px-5 pt-2 pb-3">
               <div className="mb-2 flex items-center gap-2">
                 {proj && <div className="h-2 w-2 rounded-full" style={{ background: evColor }} />}
-                {proj && <span className="font-jp text-[10px] text-fg-subtle">{proj.name}</span>}
+                {proj && <span className="font-jp text-fg-subtle text-[10px]">{proj.name}</span>}
                 {isAllDay ? (
-                  <span className="text-[10px] tabular-nums text-fg-weak">
+                  <span className="text-fg-weak text-[10px] tabular-nums">
                     <span
                       aria-label="終日"
-                      className="mr-1.5 rounded-[3px] border border-bg-divider px-1.5 py-px font-jp text-[10px] text-fg-subtle"
+                      className="border-bg-divider font-jp text-fg-subtle mr-1.5 rounded-[3px] border px-1.5 py-px text-[10px]"
                     >
                       終日
                     </span>
@@ -276,12 +276,12 @@ export function EventDetailPanel({
                 ) : isDeadline ? (
                   <span
                     aria-label={`${formatClock(event.startTime)} 締切`}
-                    className="text-[10px] tabular-nums text-fg-weak"
+                    className="text-fg-weak text-[10px] tabular-nums"
                   >
                     ⏰ {formatClock(event.startTime)}
                   </span>
                 ) : (
-                  <span className="text-[10px] tabular-nums text-fg-weak">
+                  <span className="text-fg-weak text-[10px] tabular-nums">
                     {formatClock(event.startTime)}–{formatClock(event.endTime)} (
                     {fmtDuration(duration)})
                   </span>
@@ -293,7 +293,7 @@ export function EventDetailPanel({
                     type="button"
                     onClick={handleDelete}
                     disabled={pending}
-                    className="rounded-[4px] border border-accent-red/40 bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-accent-red disabled:opacity-60"
+                    className="border-accent-red/40 font-jp text-accent-red rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:opacity-60"
                   >
                     削除
                   </button>
@@ -303,13 +303,13 @@ export function EventDetailPanel({
                     type="button"
                     onClick={startEdit}
                     disabled={pending}
-                    className="rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-subtle disabled:opacity-60"
+                    className="border-bg-divider font-jp text-fg-subtle rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:opacity-60"
                   >
                     編集
                   </button>
                 ) : null}
               </div>
-              <h2 className="m-0 font-jp text-[16px] font-bold leading-[1.4] text-fg-strong">
+              <h2 className="font-jp text-fg-strong m-0 text-[16px] leading-[1.4] font-bold">
                 {event.title}
               </h2>
             </div>
@@ -320,10 +320,10 @@ export function EventDetailPanel({
                   href={event.meetUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-jp text-[11px] no-underline ${
+                  className={`font-jp inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11px] no-underline ${
                     isZoom
-                      ? "border border-[#2D8CFF30] bg-[#2D8CFF20] text-accent-zoomFg"
-                      : "border border-[#00AC4730] bg-[#00AC4720] text-accent-meetFg"
+                      ? "text-accent-zoomFg border border-[#2D8CFF30] bg-[#2D8CFF20]"
+                      : "text-accent-meetFg border border-[#00AC4730] bg-[#00AC4720]"
                   }`}
                 >
                   <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
@@ -355,7 +355,7 @@ export function EventDetailPanel({
 
             {event.hasAttachments && (
               <div className="px-5 pb-2">
-                <div className="flex items-center gap-1.5 rounded-[5px] bg-bg-elevated px-2.5 py-[5px] font-jp text-[11px] text-fg-muted">
+                <div className="bg-bg-elevated font-jp text-fg-muted flex items-center gap-1.5 rounded-[5px] px-2.5 py-[5px] text-[11px]">
                   <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
                     <path
                       d="M9 2H4V14H12V5L9 2Z"
@@ -373,7 +373,7 @@ export function EventDetailPanel({
             {canEditProject && (
               <div className="px-5 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-jp text-[10px] text-fg-weak">プロジェクト</span>
+                  <span className="font-jp text-fg-weak text-[10px]">プロジェクト</span>
                   {editingProject ? (
                     <select
                       autoFocus
@@ -384,7 +384,7 @@ export function EventDetailPanel({
                         setEditingProject(false);
                       }}
                       onBlur={() => setEditingProject(false)}
-                      className="flex-1 rounded border border-bg-divider bg-bg-elevated px-2 py-1 text-[11px] text-fg-default outline-none focus:border-accent-blue"
+                      className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue flex-1 rounded-sm border px-2 py-1 text-[11px] outline-hidden"
                     >
                       <option value="">なし</option>
                       {projects.map((p) => (
@@ -397,7 +397,7 @@ export function EventDetailPanel({
                     <button
                       type="button"
                       onClick={() => setEditingProject(true)}
-                      className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2 py-[3px] font-jp text-[10px] text-fg-subtle"
+                      className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2 py-[3px] text-[10px]"
                     >
                       {proj ? proj.name : "未設定"} を変更
                     </button>
@@ -409,9 +409,9 @@ export function EventDetailPanel({
             {canToggleVisibility ? (
               <div className="px-5 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-jp text-[10px] text-fg-weak">予定化</span>
+                  <span className="font-jp text-fg-weak text-[10px]">予定化</span>
                   <span
-                    className={`rounded-[4px] border px-1.5 py-[1px] font-jp text-[10px] ${
+                    className={`font-jp rounded-[4px] border px-1.5 py-px text-[10px] ${
                       effectiveShown
                         ? "border-accent-blue/40 text-accent-blue"
                         : "border-bg-divider text-fg-weak"
@@ -425,7 +425,7 @@ export function EventDetailPanel({
                     type="button"
                     onClick={handleToggleVisibility}
                     disabled={visibilityPending}
-                    className="rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-subtle disabled:opacity-60"
+                    className="border-bg-divider font-jp text-fg-subtle rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:opacity-60"
                   >
                     {effectiveShown ? "予定化解除" : "予定化する"}
                   </button>
@@ -437,70 +437,70 @@ export function EventDetailPanel({
               <div className="px-5 pb-2">
                 <div
                   role="alert"
-                  className="rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red"
+                  className="text-accent-red rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]"
                 >
                   {error}
                 </div>
               </div>
             ) : null}
 
-            <div className="mx-5 h-px bg-bg-border" />
+            <div className="bg-bg-border mx-5 h-px" />
 
-            <div className="flex-1 overflow-auto px-5 pb-6 pt-3">
+            <div className="flex-1 overflow-auto px-5 pt-3 pb-6">
               {event.description ? (
                 <div>{renderMarkdown(event.description)}</div>
               ) : (
-                <div className="py-5 text-center font-jp text-[12px] italic text-fg-faint">
+                <div className="font-jp text-fg-faint py-5 text-center text-[12px] italic">
                   詳細なし
                 </div>
               )}
               {isGoogleCalendar && (
-                <div className="mt-4 font-jp text-[10px] leading-[1.6] text-fg-faint">
+                <div className="font-jp text-fg-faint mt-4 text-[10px] leading-[1.6]">
                   Google Calendar で編集した内容は次回同期で反映されます
                 </div>
               )}
             </div>
           </>
         ) : (
-          <form onSubmit={submitEdit} className="flex flex-col gap-3 px-5 pb-6 pt-2">
+          <form onSubmit={submitEdit} className="flex flex-col gap-3 px-5 pt-2 pb-6">
             <label className="flex flex-col gap-1">
-              <span className="font-jp text-[10px] text-fg-weak">タイトル</span>
+              <span className="font-jp text-fg-weak text-[10px]">タイトル</span>
               <input
                 type="text"
                 value={draftTitle}
                 onChange={(e) => setDraftTitle(e.target.value)}
                 autoFocus
-                className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+                className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
               />
             </label>
 
             <div className="flex gap-2">
               <label className="flex flex-1 flex-col gap-1">
-                <span className="font-jp text-[10px] text-fg-weak">開始</span>
+                <span className="font-jp text-fg-weak text-[10px]">開始</span>
                 <input
                   type="datetime-local"
                   value={draftStart}
                   onChange={(e) => setDraftStart(e.target.value)}
-                  className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+                  className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
                 />
               </label>
               <label className="flex flex-1 flex-col gap-1">
-                <span className="font-jp text-[10px] text-fg-weak">終了</span>
+                <span className="font-jp text-fg-weak text-[10px]">終了</span>
                 <input
                   type="datetime-local"
                   value={draftEnd}
                   onChange={(e) => setDraftEnd(e.target.value)}
-                  className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+                  className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
                 />
               </label>
             </div>
 
             <label className="flex flex-col gap-1">
-              <span className="font-jp text-[10px] text-fg-weak">プロジェクト (任意)</span>
+              <span className="font-jp text-fg-weak text-[10px]">プロジェクト (任意)</span>
               <select
                 value={draftProjectId}
                 onChange={(e) => setDraftProjectId(e.target.value)}
-                className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+                className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
               >
                 <option value="">なし</option>
                 {projects.map((p) => (
@@ -512,22 +512,22 @@ export function EventDetailPanel({
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="font-jp text-[10px] text-fg-weak">会議URL (任意)</span>
+              <span className="font-jp text-fg-weak text-[10px]">会議URL (任意)</span>
               <input
                 type="url"
                 value={draftMeetUrl}
                 onChange={(e) => setDraftMeetUrl(e.target.value)}
-                className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+                className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
                 placeholder="https://meet.google.com/..."
               />
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="font-jp text-[10px] text-fg-weak">本文 (任意, Markdown)</span>
+              <span className="font-jp text-fg-weak text-[10px]">本文 (任意, Markdown)</span>
               <textarea
                 value={draftBody}
                 onChange={(e) => setDraftBody(e.target.value)}
-                className="min-h-[120px] resize-y rounded border border-bg-divider bg-bg-elevated p-3 font-mono text-[12px] leading-[1.6] text-fg-default outline-none focus:border-accent-blue"
+                className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue min-h-[120px] resize-y rounded-sm border p-3 font-mono text-[12px] leading-[1.6] outline-hidden"
                 placeholder="Markdownで詳細を入力..."
               />
             </label>
@@ -535,7 +535,7 @@ export function EventDetailPanel({
             {error ? (
               <div
                 role="alert"
-                className="rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red"
+                className="text-accent-red rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]"
               >
                 {error}
               </div>
@@ -545,14 +545,14 @@ export function EventDetailPanel({
               <button
                 type="button"
                 onClick={cancelEdit}
-                className="rounded border border-bg-divider bg-transparent px-3 py-1.5 font-jp text-[11px] text-fg-subtle"
+                className="border-bg-divider font-jp text-fg-subtle rounded-sm border bg-transparent px-3 py-1.5 text-[11px]"
               >
                 キャンセル
               </button>
               <button
                 type="submit"
                 disabled={pending}
-                className="rounded bg-accent-blue px-4 py-1.5 font-jp text-[11px] font-semibold text-fg-invert disabled:opacity-60"
+                className="bg-accent-blue font-jp text-fg-invert rounded-sm px-4 py-1.5 text-[11px] font-semibold disabled:opacity-60"
               >
                 {pending ? "保存中..." : "保存"}
               </button>

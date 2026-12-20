@@ -75,30 +75,30 @@ export function TaskForm({ projects, events, onSubmit, onClose }: TaskFormProps)
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
       <label className="flex flex-col gap-1">
-        <span className="font-jp text-[10px] text-fg-weak">タイトル</span>
+        <span className="font-jp text-fg-weak text-[10px]">タイトル</span>
         <input
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           autoFocus
-          className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+          className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
           placeholder="例: 面接対策"
         />
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="font-jp text-[10px] text-fg-weak">詳細 (推奨)</span>
+        <span className="font-jp text-fg-weak text-[10px]">詳細 (推奨)</span>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           rows={3}
-          className="resize-y rounded border border-bg-divider bg-bg-elevated px-3 py-2 font-mono text-[12px] leading-[1.5] text-fg-default outline-none focus:border-accent-blue"
+          className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue resize-y rounded-sm border px-3 py-2 font-mono text-[12px] leading-normal outline-hidden"
           placeholder="思考のタネを軽く。Goal / Done / 次の一歩は AI が後で補完します"
         />
       </label>
 
       <fieldset className="flex flex-col gap-1">
-        <legend className="font-jp text-[10px] text-fg-weak">サイズ (任意)</legend>
+        <legend className="font-jp text-fg-weak text-[10px]">サイズ (任意)</legend>
         <div role="radiogroup" aria-label="サイズ" className="flex flex-wrap gap-1.5">
           {TASK_SIZE_VALUES.map((value) => {
             const selected = taskSize === value;
@@ -109,7 +109,7 @@ export function TaskForm({ projects, events, onSubmit, onClose }: TaskFormProps)
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setTaskSize(value)}
-                className={`rounded border px-2.5 py-1 font-jp text-[11px] ${
+                className={`font-jp rounded border px-2.5 py-1 text-[11px] ${
                   selected
                     ? "border-accent-blue bg-accent-blue/15 text-accent-blue"
                     : "border-bg-divider bg-bg-elevated text-fg-subtle hover:border-fg-faint"
@@ -123,11 +123,11 @@ export function TaskForm({ projects, events, onSubmit, onClose }: TaskFormProps)
       </fieldset>
 
       <label className="flex flex-col gap-1">
-        <span className="font-jp text-[10px] text-fg-weak">プロジェクト (任意)</span>
+        <span className="font-jp text-fg-weak text-[10px]">プロジェクト (任意)</span>
         <select
           value={projectId}
           onChange={(e) => setProjectId(e.target.value)}
-          className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+          className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
         >
           <option value="">未指定 (後で決める)</option>
           {projects.map((p) => (
@@ -139,11 +139,11 @@ export function TaskForm({ projects, events, onSubmit, onClose }: TaskFormProps)
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="font-jp text-[10px] text-fg-weak">依存イベント (任意)</span>
+        <span className="font-jp text-fg-weak text-[10px]">依存イベント (任意)</span>
         <select
           value={dependsOnEventId}
           onChange={(e) => setDependsOnEventId(e.target.value)}
-          className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+          className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
         >
           <option value="">なし</option>
           {futureEvents.map((ev) => (
@@ -157,7 +157,7 @@ export function TaskForm({ projects, events, onSubmit, onClose }: TaskFormProps)
       {error ? (
         <div
           role="alert"
-          className="rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red"
+          className="text-accent-red rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]"
         >
           {error}
         </div>
@@ -167,14 +167,14 @@ export function TaskForm({ projects, events, onSubmit, onClose }: TaskFormProps)
         <button
           type="button"
           onClick={onClose}
-          className="rounded border border-bg-divider bg-transparent px-3 py-1.5 font-jp text-[11px] text-fg-subtle"
+          className="border-bg-divider font-jp text-fg-subtle rounded-sm border bg-transparent px-3 py-1.5 text-[11px]"
         >
           キャンセル
         </button>
         <button
           type="submit"
           disabled={pending}
-          className="rounded bg-accent-blue px-4 py-1.5 font-jp text-[11px] font-semibold text-fg-invert disabled:opacity-60"
+          className="bg-accent-blue font-jp text-fg-invert rounded-sm px-4 py-1.5 text-[11px] font-semibold disabled:opacity-60"
         >
           {pending ? "保存中..." : "追加"}
         </button>

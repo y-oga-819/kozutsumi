@@ -21,30 +21,30 @@ export function StatusPill({ status }: StatusPillProps) {
       <span
         role="status"
         aria-live="polite"
-        className="inline-flex items-center gap-1 rounded-[3px] bg-accent-blue/15 px-1.5 py-px font-jp text-[8px] text-accent-blue"
+        className="bg-accent-blue/15 font-jp text-accent-blue inline-flex items-center gap-1 rounded-[3px] px-1.5 py-px text-[8px]"
       >
-        <span className="h-1 w-1 animate-pulse rounded-full bg-accent-blue" aria-hidden="true" />
+        <span className="bg-accent-blue h-1 w-1 animate-pulse rounded-full" aria-hidden="true" />
         AI 分解中
       </span>
     );
   }
   if (status === "skipped") {
     return (
-      <span className="rounded-[3px] bg-fg-weak/15 px-1.5 py-px font-jp text-[8px] text-fg-weak">
+      <span className="bg-fg-weak/15 font-jp text-fg-weak rounded-[3px] px-1.5 py-px text-[8px]">
         分解不要
       </span>
     );
   }
   if (status === "failed") {
     return (
-      <span className="rounded-[3px] bg-accent-red/15 px-1.5 py-px font-jp text-[8px] text-accent-red">
+      <span className="bg-accent-red/15 font-jp text-accent-red rounded-[3px] px-1.5 py-px text-[8px]">
         分解失敗
       </span>
     );
   }
   if (status === "none") {
     return (
-      <span className="rounded-[3px] bg-fg-weak/10 px-1.5 py-px font-jp text-[8px] text-fg-faint">
+      <span className="bg-fg-weak/10 font-jp text-fg-faint rounded-[3px] px-1.5 py-px text-[8px]">
         未分解
       </span>
     );

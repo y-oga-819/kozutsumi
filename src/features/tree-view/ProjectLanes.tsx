@@ -16,7 +16,7 @@ export function ProjectLanes({ projectOrder }: ProjectLanesProps) {
       {projectOrder.map((pk, pi) => (
         <div
           key={pk}
-          className="pointer-events-none absolute bottom-0 top-0 z-[1] w-0.5 opacity-30"
+          className="pointer-events-none absolute top-0 bottom-0 z-1 w-0.5 opacity-30"
           style={{
             left: laneLeftPx(pi),
             background: getProject(projectsById, pk).color,
@@ -26,7 +26,7 @@ export function ProjectLanes({ projectOrder }: ProjectLanesProps) {
       <ul
         role="list"
         aria-label="プロジェクト凡例"
-        className="relative z-[2] m-0 flex list-none gap-3 px-4 pb-1.5 pt-3.5"
+        className="relative z-2 m-0 flex list-none gap-3 px-4 pt-3.5 pb-1.5"
       >
         {projectOrder.map((k) => {
           const p = getProject(projectsById, k);
@@ -37,7 +37,7 @@ export function ProjectLanes({ projectOrder }: ProjectLanesProps) {
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ background: p.color }}
               />
-              <span className="font-jp text-[9px] text-fg-weak">{p.name}</span>
+              <span className="font-jp text-fg-weak text-[9px]">{p.name}</span>
             </li>
           );
         })}

@@ -205,44 +205,44 @@ export function TaskDetailPanel({
           }}
         />
       )}
-      <div className="fixed inset-0 z-[200] flex flex-col">
-        <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-[4px]" />
+      <div className="fixed inset-0 z-200 flex flex-col">
+        <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
 
         <div
-          className="relative mt-auto flex max-h-[85vh] animate-panel-slide-up flex-col rounded-t-2xl bg-bg-surface"
+          className="animate-panel-slide-up bg-bg-surface relative mt-auto flex max-h-[85vh] flex-col rounded-t-2xl"
           style={{
             borderTop: `2px solid ${proj.color}40`,
           }}
         >
-          <div className="flex justify-center px-0 pb-1 pt-2.5">
-            <div className="h-[3px] w-8 rounded-[2px] bg-bg-divider" />
+          <div className="flex justify-center px-0 pt-2.5 pb-1">
+            <div className="bg-bg-divider h-[3px] w-8 rounded-[2px]" />
           </div>
 
-          <div className="px-5 pb-3 pt-2">
+          <div className="px-5 pt-2 pb-3">
             <div className="mb-2 flex items-center gap-2">
               <div className="h-2 w-2 rounded-full" style={{ background: proj.color }} />
-              <span className="font-jp text-[10px] text-fg-subtle">{proj.name}</span>
+              <span className="font-jp text-fg-subtle text-[10px]">{proj.name}</span>
               {estimate?.correctedMinutes !== null && estimate !== null ? (
                 // ADR 0026 詳細パネル: ヘッダは補正後だけを大きく出し、元値と倍率は title 下の自然文で添える。
                 <span
                   aria-label={`${fmtDuration(estimate.correctedMinutes)} を確保`}
-                  className="text-[10px] tabular-nums text-fg-muted"
+                  className="text-fg-muted text-[10px] tabular-nums"
                 >
                   {fmtDuration(estimate.correctedMinutes)}
                 </span>
               ) : estimate ? (
-                <span aria-label="見積もり" className="text-[9px] tabular-nums text-fg-faint">
+                <span aria-label="見積もり" className="text-fg-faint text-[9px] tabular-nums">
                   {fmtDuration(estimate.rawMinutes)}
                 </span>
               ) : task.taskSize ? (
                 // ADR 0045: estimated_minutes 不在 + task_size あり → 主観ラベルを fg-faint で添える。
                 // 自然文ライン (「あなたの見積もり ... 平均 X 倍」) は補正対象でないため出さない。
-                <span aria-label="サイズ" className="text-[9px] text-fg-faint">
+                <span aria-label="サイズ" className="text-fg-faint text-[9px]">
                   {TASK_SIZE_LABELS[task.taskSize]}
                 </span>
               ) : null}
               {dep && (
-                <span className="rounded-[3px] bg-[#E85D0415] px-1.5 py-px font-jp text-[9px] text-accent-amber">
+                <span className="font-jp text-accent-amber rounded-[3px] bg-[#E85D0415] px-1.5 py-px text-[9px]">
                   ← {formatRelativeTime(dep.startTime, nowDate)} {dep.title}
                 </span>
               )}
@@ -252,7 +252,7 @@ export function TaskDetailPanel({
                   onToggleDone(task.id);
                   onClose();
                 }}
-                className="cursor-pointer rounded-[4px] px-2.5 py-[3px] font-jp text-[10px]"
+                className="font-jp cursor-pointer rounded-[4px] px-2.5 py-[3px] text-[10px]"
                 style={{
                   background: done ? "#27272a" : proj.color,
                   color: done ? "#8B949E" : "#fff",
@@ -261,13 +261,13 @@ export function TaskDetailPanel({
                 {done ? "未完了に戻す" : "完了にする"}
               </button>
             </div>
-            <h2 className="m-0 font-jp text-[16px] font-bold leading-[1.4] text-fg-strong">
+            <h2 className="font-jp text-fg-strong m-0 text-[16px] leading-[1.4] font-bold">
               {task.title}
             </h2>
             {estimate?.correctedMinutes !== null && estimate !== null && (
               // ADR 0026 詳細パネル: 元値を自然文で添え、補正の存在を明言しない文脈的な文言で倍率を示す。
               // 「補正係数」「補正済み」等の言い回しは出さない。
-              <p className="mt-1 font-jp text-[10px] leading-[1.5] text-fg-subtle">
+              <p className="font-jp text-fg-subtle mt-1 text-[10px] leading-normal">
                 あなたの見積もり {fmtDuration(estimate.rawMinutes)} ・ 同じ種類のタスクは平均{" "}
                 {formatFactor(estimate.factor!)} 倍かかっています
               </p>
@@ -277,7 +277,7 @@ export function TaskDetailPanel({
           {onChangeDependency && (
             <div className="px-5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="font-jp text-[10px] text-fg-weak">依存イベント</span>
+                <span className="font-jp text-fg-weak text-[10px]">依存イベント</span>
                 {editingDep ? (
                   <select
                     autoFocus
@@ -288,7 +288,7 @@ export function TaskDetailPanel({
                       setEditingDep(false);
                     }}
                     onBlur={() => setEditingDep(false)}
-                    className="flex-1 rounded border border-bg-divider bg-bg-elevated px-2 py-1 text-[11px] text-fg-default outline-none focus:border-accent-blue"
+                    className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue flex-1 rounded-sm border px-2 py-1 text-[11px] outline-hidden"
                   >
                     <option value="">なし</option>
                     {depCandidates.map((ev) => (
@@ -301,7 +301,7 @@ export function TaskDetailPanel({
                   <button
                     type="button"
                     onClick={() => setEditingDep(true)}
-                    className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2 py-[3px] font-jp text-[10px] text-fg-subtle"
+                    className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2 py-[3px] text-[10px]"
                   >
                     {dep ? `${formatRelativeTime(dep.startTime, nowDate)} ${dep.title}` : "なし"}{" "}
                     を変更
@@ -314,7 +314,7 @@ export function TaskDetailPanel({
           {onChangeSize && (
             <div className="px-5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="font-jp text-[10px] text-fg-weak">サイズ</span>
+                <span className="font-jp text-fg-weak text-[10px]">サイズ</span>
                 {editingSize ? (
                   <select
                     autoFocus
@@ -328,7 +328,7 @@ export function TaskDetailPanel({
                       setEditingSize(false);
                     }}
                     onBlur={() => setEditingSize(false)}
-                    className="flex-1 rounded border border-bg-divider bg-bg-elevated px-2 py-1 text-[11px] text-fg-default outline-none focus:border-accent-blue"
+                    className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue flex-1 rounded-sm border px-2 py-1 text-[11px] outline-hidden"
                   >
                     <option value="">未設定</option>
                     {TASK_SIZE_VALUES.map((value) => (
@@ -341,7 +341,7 @@ export function TaskDetailPanel({
                   <button
                     type="button"
                     onClick={() => setEditingSize(true)}
-                    className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2 py-[3px] font-jp text-[10px] text-fg-subtle"
+                    className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2 py-[3px] text-[10px]"
                   >
                     {task.taskSize ? TASK_SIZE_LABELS[task.taskSize] : "未設定"} を変更
                   </button>
@@ -353,7 +353,7 @@ export function TaskDetailPanel({
           {onChangeProject && (
             <div className="px-5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="font-jp text-[10px] text-fg-weak">プロジェクト</span>
+                <span className="font-jp text-fg-weak text-[10px]">プロジェクト</span>
                 {editingProject ? (
                   <select
                     autoFocus
@@ -379,7 +379,7 @@ export function TaskDetailPanel({
                       });
                     }}
                     onBlur={() => setEditingProject(false)}
-                    className="flex-1 rounded border border-bg-divider bg-bg-elevated px-2 py-1 text-[11px] text-fg-default outline-none focus:border-accent-blue"
+                    className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue flex-1 rounded-sm border px-2 py-1 text-[11px] outline-hidden"
                   >
                     <option value="">未設定</option>
                     {projects.map((p) => (
@@ -392,7 +392,7 @@ export function TaskDetailPanel({
                   <button
                     type="button"
                     onClick={() => setEditingProject(true)}
-                    className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2 py-[3px] font-jp text-[10px] text-fg-subtle"
+                    className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2 py-[3px] text-[10px]"
                   >
                     {task.projectId ? proj.name : "未設定"} を変更
                   </button>
@@ -404,7 +404,7 @@ export function TaskDetailPanel({
           {onChangeCategory && (
             <div className="px-5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="font-jp text-[10px] text-fg-weak">タスク種類</span>
+                <span className="font-jp text-fg-weak text-[10px]">タスク種類</span>
                 {editingCategory ? (
                   <select
                     autoFocus
@@ -418,7 +418,7 @@ export function TaskDetailPanel({
                       setEditingCategory(false);
                     }}
                     onBlur={() => setEditingCategory(false)}
-                    className="flex-1 rounded border border-bg-divider bg-bg-elevated px-2 py-1 text-[11px] text-fg-default outline-none focus:border-accent-blue"
+                    className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue flex-1 rounded-sm border px-2 py-1 text-[11px] outline-hidden"
                   >
                     <option value="">未分類</option>
                     {TASK_CATEGORY_VALUES.map((value) => (
@@ -431,7 +431,7 @@ export function TaskDetailPanel({
                   <button
                     type="button"
                     onClick={() => setEditingCategory(true)}
-                    className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2 py-[3px] font-jp text-[10px] text-fg-subtle"
+                    className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2 py-[3px] text-[10px]"
                   >
                     {task.taskCategory ? TASK_CATEGORY_LABELS[task.taskCategory] : "未分類"} を変更
                   </button>
@@ -459,9 +459,9 @@ export function TaskDetailPanel({
             />
           )}
 
-          <div className="mx-5 h-px bg-bg-border" />
+          <div className="bg-bg-border mx-5 h-px" />
 
-          <div className="flex-1 overflow-auto px-5 pb-6 pt-3">
+          <div className="flex-1 overflow-auto px-5 pt-3 pb-6">
             {!editing ? (
               <>
                 <div className="mb-2 flex justify-end gap-2">
@@ -473,7 +473,7 @@ export function TaskDetailPanel({
                           onClose();
                         }
                       }}
-                      className="flex cursor-pointer items-center gap-1 rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] text-[10px] text-accent-red"
+                      className="border-bg-divider text-accent-red flex cursor-pointer items-center gap-1 rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px]"
                     >
                       削除
                     </button>
@@ -483,7 +483,7 @@ export function TaskDetailPanel({
                       setDraft(task.body || "");
                       setEditing(true);
                     }}
-                    className="flex cursor-pointer items-center gap-1 rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] text-[10px] text-fg-subtle"
+                    className="border-bg-divider text-fg-subtle flex cursor-pointer items-center gap-1 rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px]"
                   >
                     <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
                       <path
@@ -499,7 +499,7 @@ export function TaskDetailPanel({
                 {task.body ? (
                   <div>{renderMarkdown(task.body)}</div>
                 ) : (
-                  <div className="py-5 text-center font-jp text-[12px] italic text-fg-faint">
+                  <div className="font-jp text-fg-faint py-5 text-center text-[12px] italic">
                     詳細を追加...
                   </div>
                 )}
@@ -510,7 +510,7 @@ export function TaskDetailPanel({
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   autoFocus
-                  className="min-h-[200px] w-full resize-y rounded-lg border border-bg-divider bg-bg-elevated p-3 font-mono text-[12px] leading-[1.6] text-fg-default outline-none"
+                  className="border-bg-divider bg-bg-elevated text-fg-default min-h-[200px] w-full resize-y rounded-lg border p-3 font-mono text-[12px] leading-[1.6] outline-hidden"
                   placeholder="Markdownで詳細を入力..."
                   onFocus={(e) => {
                     e.target.style.borderColor = proj.color + "60";
@@ -522,13 +522,13 @@ export function TaskDetailPanel({
                 <div className="mt-2.5 flex justify-end gap-2">
                   <button
                     onClick={() => setEditing(false)}
-                    className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-3.5 py-1 font-jp text-[10px] text-fg-subtle"
+                    className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-3.5 py-1 text-[10px]"
                   >
                     キャンセル
                   </button>
                   <button
                     onClick={handleSave}
-                    className="cursor-pointer rounded-[4px] px-3.5 py-1 font-jp text-[10px] font-semibold text-fg-invert"
+                    className="font-jp text-fg-invert cursor-pointer rounded-[4px] px-3.5 py-1 text-[10px] font-semibold"
                     style={{ background: proj.color }}
                   >
                     保存
@@ -579,34 +579,34 @@ function ProjectChangeConfirmDialog({
       role="dialog"
       aria-modal="true"
       aria-label="プロジェクト変更の確認"
-      className="fixed inset-0 z-[300] flex items-center justify-center"
+      className="fixed inset-0 z-300 flex items-center justify-center"
     >
-      <div onClick={onCancel} className="absolute inset-0 bg-black/70 backdrop-blur-[4px]" />
-      <div className="relative mx-5 max-w-[360px] rounded-lg bg-bg-surface p-5 shadow-2xl">
-        <h3 className="mb-3 font-jp text-[13px] font-semibold text-fg-strong">
+      <div onClick={onCancel} className="absolute inset-0 bg-black/70 backdrop-blur-xs" />
+      <div className="bg-bg-surface relative mx-5 max-w-[360px] rounded-lg p-5 shadow-2xl">
+        <h3 className="font-jp text-fg-strong mb-3 text-[13px] font-semibold">
           プロジェクトを変更しますか?
         </h3>
-        <p className="mb-3 font-jp text-[11px] leading-[1.5] text-fg-default">「{taskTitle}」</p>
-        <div className="mb-3 flex flex-col items-center gap-1 rounded border border-bg-divider bg-bg-elevated px-3 py-2 font-jp text-[11px] text-fg-default">
+        <p className="font-jp text-fg-default mb-3 text-[11px] leading-normal">「{taskTitle}」</p>
+        <div className="border-bg-divider bg-bg-elevated font-jp text-fg-default mb-3 flex flex-col items-center gap-1 rounded-sm border px-3 py-2 text-[11px]">
           <span>{fromName}</span>
           <span aria-hidden="true" className="text-fg-faint">
             ↓
           </span>
           <span className="font-semibold">{toName}</span>
         </div>
-        <p className="mb-4 font-jp text-[11px] leading-[1.5] text-fg-subtle">{cascadeMessage}</p>
+        <p className="font-jp text-fg-subtle mb-4 text-[11px] leading-normal">{cascadeMessage}</p>
         <div className="flex justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-3 py-[5px] font-jp text-[11px] text-fg-subtle"
+            className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-3 py-[5px] text-[11px]"
           >
             キャンセル
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="cursor-pointer rounded-[4px] bg-accent-blue px-3 py-[5px] font-jp text-[11px] font-semibold text-fg-invert"
+            className="bg-accent-blue font-jp text-fg-invert cursor-pointer rounded-[4px] px-3 py-[5px] text-[11px] font-semibold"
           >
             変更する
           </button>
@@ -669,20 +669,20 @@ function CompletionCriteriaSection({
   };
 
   return (
-    <section aria-label="完了条件" className="px-5 pb-2 pt-1">
-      <div className="mb-1 font-jp text-[10px] text-fg-weak">完了条件</div>
+    <section aria-label="完了条件" className="px-5 pt-1 pb-2">
+      <div className="font-jp text-fg-weak mb-1 text-[10px]">完了条件</div>
       {editing ? (
         <>
           <div className="flex flex-col gap-2">
             {COMPLETION_CRITERIA_FIELDS.map((field) => (
               <label key={field.key} className="flex flex-col gap-0.5">
-                <span className="font-jp text-[10px] text-fg-subtle">{field.label}</span>
+                <span className="font-jp text-fg-subtle text-[10px]">{field.label}</span>
                 <input
                   type="text"
                   value={draft[field.key]}
                   placeholder={field.placeholder}
                   onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.value }))}
-                  className="rounded border border-bg-divider bg-bg-elevated px-2 py-1 font-jp text-[11px] text-fg-default outline-none focus:border-accent-blue"
+                  className="border-bg-divider bg-bg-elevated font-jp text-fg-default focus:border-accent-blue rounded-sm border px-2 py-1 text-[11px] outline-hidden"
                 />
               </label>
             ))}
@@ -691,14 +691,14 @@ function CompletionCriteriaSection({
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-3 py-1 font-jp text-[10px] text-fg-subtle"
+              className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-3 py-1 text-[10px]"
             >
               キャンセル
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="cursor-pointer rounded-[4px] px-3 py-1 font-jp text-[10px] font-semibold text-fg-invert"
+              className="font-jp text-fg-invert cursor-pointer rounded-[4px] px-3 py-1 text-[10px] font-semibold"
               style={{ background: accentColor }}
             >
               保存
@@ -712,12 +712,12 @@ function CompletionCriteriaSection({
               const value = task[field.key];
               return (
                 <div key={field.key} className="flex gap-2">
-                  <dt className="w-[52px] shrink-0 font-jp text-[10px] text-fg-weak">
+                  <dt className="font-jp text-fg-weak w-[52px] shrink-0 text-[10px]">
                     {field.label}
                   </dt>
                   <dd
-                    className={`m-0 font-jp text-[10px] leading-[1.5] ${
-                      value ? "text-fg-subtle" : "italic text-fg-faint"
+                    className={`font-jp m-0 text-[10px] leading-normal ${
+                      value ? "text-fg-subtle" : "text-fg-faint italic"
                     }`}
                   >
                     {value || "未設定"}
@@ -730,7 +730,7 @@ function CompletionCriteriaSection({
             <button
               type="button"
               onClick={startEditing}
-              className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-subtle"
+              className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px]"
             >
               完了条件を編集
             </button>
@@ -778,8 +778,8 @@ function DecomposeInfoSection({
   const showLogArea = status === "decomposed" || status === "skipped" || status === "failed";
 
   return (
-    <section aria-label="AI 分解情報" className="px-5 pb-2 pt-1">
-      <div className="mb-1 font-jp text-[10px] text-fg-weak">AI 分解</div>
+    <section aria-label="AI 分解情報" className="px-5 pt-1 pb-2">
+      <div className="font-jp text-fg-weak mb-1 text-[10px]">AI 分解</div>
       <div className="flex flex-wrap items-center gap-2">
         <DecomposeStatusLabel status={status} log={log} />
         {canTrigger && triggerHandler ? (
@@ -787,7 +787,7 @@ function DecomposeInfoSection({
             type="button"
             onClick={() => triggerHandler(task.id)}
             disabled={!aiEnabled}
-            className="cursor-pointer rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-subtle disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-bg-divider font-jp text-fg-subtle cursor-pointer rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {buttonLabel}
           </button>
@@ -796,11 +796,11 @@ function DecomposeInfoSection({
       {showLogArea ? (
         <div className="mt-2">
           {isLoading ? (
-            <span role="status" className="font-jp text-[10px] text-fg-faint">
+            <span role="status" className="font-jp text-fg-faint text-[10px]">
               読み込み中…
             </span>
           ) : log === null || log === undefined ? (
-            <span className="font-jp text-[10px] text-fg-faint">履歴なし</span>
+            <span className="font-jp text-fg-faint text-[10px]">履歴なし</span>
           ) : (
             <RawResponseDetails log={log} />
           )}
@@ -822,9 +822,9 @@ function DecomposeStatusLabel({
       <span
         role="status"
         aria-live="polite"
-        className="inline-flex items-center gap-1 rounded-[3px] bg-accent-blue/15 px-1.5 py-px font-jp text-[10px] text-accent-blue"
+        className="bg-accent-blue/15 font-jp text-accent-blue inline-flex items-center gap-1 rounded-[3px] px-1.5 py-px text-[10px]"
       >
-        <span className="h-1 w-1 animate-pulse rounded-full bg-accent-blue" aria-hidden="true" />
+        <span className="bg-accent-blue h-1 w-1 animate-pulse rounded-full" aria-hidden="true" />
         分解中…
       </span>
     );
@@ -833,14 +833,14 @@ function DecomposeStatusLabel({
     const childCount =
       log?.action_type === "task_decomposed" ? log.metadata.child_ids.length : null;
     return (
-      <span className="rounded-[3px] bg-fg-weak/10 px-1.5 py-px font-jp text-[10px] text-fg-subtle">
+      <span className="bg-fg-weak/10 font-jp text-fg-subtle rounded-[3px] px-1.5 py-px text-[10px]">
         {childCount !== null ? `分解完了（子タスク ${childCount} 件）` : "分解完了"}
       </span>
     );
   }
   if (status === "skipped") {
     return (
-      <span className="rounded-[3px] bg-fg-weak/15 px-1.5 py-px font-jp text-[10px] text-fg-weak">
+      <span className="bg-fg-weak/15 font-jp text-fg-weak rounded-[3px] px-1.5 py-px text-[10px]">
         AI が分解不要と判断
       </span>
     );
@@ -850,7 +850,7 @@ function DecomposeStatusLabel({
     return (
       <span
         role="alert"
-        className="rounded-[3px] bg-accent-red/15 px-1.5 py-px font-jp text-[10px] text-accent-red"
+        className="bg-accent-red/15 font-jp text-accent-red rounded-[3px] px-1.5 py-px text-[10px]"
       >
         {reason ? `分解失敗 — ${failedReasonText(reason)}` : "分解失敗"}
       </span>
@@ -858,7 +858,7 @@ function DecomposeStatusLabel({
   }
   // status === "none"
   return (
-    <span className="rounded-[3px] bg-fg-weak/10 px-1.5 py-px font-jp text-[10px] text-fg-faint">
+    <span className="bg-fg-weak/10 font-jp text-fg-faint rounded-[3px] px-1.5 py-px text-[10px]">
       AI 分解未試行
     </span>
   );
@@ -867,12 +867,12 @@ function DecomposeStatusLabel({
 function RawResponseDetails({ log }: { log: LatestDecomposeLog }) {
   const raw = rawResponseFromLog(log);
   if (raw === null || raw.length === 0) {
-    return <span className="font-jp text-[10px] text-fg-faint">AI 応答なし</span>;
+    return <span className="font-jp text-fg-faint text-[10px]">AI 応答なし</span>;
   }
   return (
-    <details className="font-jp text-[10px] text-fg-subtle">
-      <summary className="cursor-pointer select-none text-fg-weak">AI 応答を表示</summary>
-      <pre className="mt-1 whitespace-pre-wrap rounded border border-bg-divider bg-bg-elevated p-2 font-mono text-[10px] leading-[1.5] text-fg-default">
+    <details className="font-jp text-fg-subtle text-[10px]">
+      <summary className="text-fg-weak cursor-pointer select-none">AI 応答を表示</summary>
+      <pre className="border-bg-divider bg-bg-elevated text-fg-default mt-1 rounded-sm border p-2 font-mono text-[10px] leading-normal whitespace-pre-wrap">
         {raw}
       </pre>
     </details>

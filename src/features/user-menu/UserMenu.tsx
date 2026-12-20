@@ -55,7 +55,7 @@ export function UserMenu({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="アカウントメニュー"
-        className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-bg-divider text-[11px] font-semibold text-fg-emphasized"
+        className="bg-bg-divider text-fg-emphasized flex h-7 w-7 items-center justify-center overflow-hidden rounded-full text-[11px] font-semibold"
       >
         {avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -70,9 +70,9 @@ export function UserMenu({
         )}
       </button>
       {open ? (
-        <div className="absolute right-0 top-9 z-50 w-52 rounded-md border border-bg-divider bg-bg-elevated p-2 shadow-lg">
+        <div className="border-bg-divider bg-bg-elevated absolute top-9 right-0 z-50 w-52 rounded-md border p-2 shadow-lg">
           {email ? (
-            <div className="truncate px-2 py-1 text-[11px] text-fg-muted">{email}</div>
+            <div className="text-fg-muted truncate px-2 py-1 text-[11px]">{email}</div>
           ) : null}
           {onOpenSettings ? (
             <button
@@ -81,7 +81,7 @@ export function UserMenu({
                 onOpenSettings();
                 setOpen(false);
               }}
-              className="mt-1 w-full rounded px-2 py-1.5 text-left text-[12px] text-fg-emphasized transition-colors hover:bg-bg-divider"
+              className="text-fg-emphasized hover:bg-bg-divider mt-1 w-full rounded-sm px-2 py-1.5 text-left text-[12px] transition-colors"
             >
               設定
             </button>
@@ -93,7 +93,7 @@ export function UserMenu({
                 onResetSample();
                 setOpen(false);
               }}
-              className="mt-1 w-full rounded px-2 py-1.5 text-left text-[12px] text-fg-emphasized transition-colors hover:bg-bg-divider"
+              className="text-fg-emphasized hover:bg-bg-divider mt-1 w-full rounded-sm px-2 py-1.5 text-left text-[12px] transition-colors"
             >
               サンプルを再投入
             </button>
@@ -105,7 +105,7 @@ export function UserMenu({
                 onClearAll();
                 setOpen(false);
               }}
-              className="w-full rounded px-2 py-1.5 text-left text-[12px] text-fg-emphasized transition-colors hover:bg-bg-divider"
+              className="text-fg-emphasized hover:bg-bg-divider w-full rounded-sm px-2 py-1.5 text-left text-[12px] transition-colors"
             >
               サンプルを全削除
             </button>
@@ -114,7 +114,7 @@ export function UserMenu({
             type="button"
             onClick={onSignOut}
             disabled={pending}
-            className="mt-1 w-full rounded px-2 py-1.5 text-left text-[12px] text-fg-emphasized transition-colors hover:bg-bg-divider disabled:opacity-60"
+            className="text-fg-emphasized hover:bg-bg-divider mt-1 w-full rounded-sm px-2 py-1.5 text-left text-[12px] transition-colors disabled:opacity-60"
           >
             {pending ? "ログアウト中..." : "ログアウト"}
           </button>

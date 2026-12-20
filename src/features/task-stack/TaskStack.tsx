@@ -13,18 +13,18 @@ import { useStackDnD } from "./useStackDnD";
 
 function StackHeader({ count }: { count: number }) {
   return (
-    <div className="flex items-center gap-2 px-5 pb-2 pt-1">
-      <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-fg-weak">
+    <div className="flex items-center gap-2 px-5 pt-1 pb-2">
+      <span className="text-fg-weak text-[9px] font-semibold tracking-widest uppercase">
         task stack
       </span>
-      <div className="h-px flex-1 bg-bg-border" />
-      <span className="text-[9px] text-fg-faint">{count}</span>
+      <div className="bg-bg-border h-px flex-1" />
+      <span className="text-fg-faint text-[9px]">{count}</span>
     </div>
   );
 }
 
 function DropIndicator() {
-  return <div className="mx-4 h-0.5 rounded-[1px] bg-accent-blue" />;
+  return <div className="bg-accent-blue mx-4 h-0.5 rounded-[1px]" />;
 }
 
 export type TopTimerBinding = {

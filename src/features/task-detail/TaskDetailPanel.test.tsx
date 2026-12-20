@@ -400,7 +400,7 @@ describe("TaskDetailPanel - task_category override (P3-5)", () => {
     expect(queryByRole("combobox")).toBeNull();
   });
 
-  test("blur で編集モードを抜ける (selecter 確定せずに閉じる)", () => {
+  test("blur-sm で編集モードを抜ける (selecter 確定せずに閉じる)", () => {
     const onChangeCategory = vi.fn();
     const { getByText, getByRole, queryByRole } = renderPanel({
       task: { ...baseTask, taskCategory: "coding" },
@@ -490,7 +490,7 @@ describe("TaskDetailPanel - task_size override (#170 / ADR 0038)", () => {
     expect(queryByRole("combobox")).toBeNull();
   });
 
-  test("blur で編集モードを抜ける", () => {
+  test("blur-sm で編集モードを抜ける", () => {
     const onChangeSize = vi.fn();
     const { getByText, getByRole, queryByRole } = renderPanel({
       task: { ...baseTask, taskSize: "1h" },

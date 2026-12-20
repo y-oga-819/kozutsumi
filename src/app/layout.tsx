@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja" className={`${ibmPlexMono.variable} ${notoSansJp.variable}`}>
-      <body className="mx-auto min-h-screen max-w-[480px] bg-bg-primary font-mono text-fg-default">
+      <body className="bg-bg-primary text-fg-default mx-auto min-h-screen max-w-[480px] font-mono">
         <QueryProvider>{children}</QueryProvider>
         <Toaster position="top-center" richColors closeButton />
       </body>

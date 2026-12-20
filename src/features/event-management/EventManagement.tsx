@@ -181,8 +181,8 @@ export function EventManagement({
   return (
     <div className="px-5 pt-3">
       <header className="mb-3">
-        <h1 className="m-0 font-jp text-[14px] font-bold text-fg-emphasized">予定管理</h1>
-        <p className="mt-1 text-[11px] leading-relaxed text-fg-muted">
+        <h1 className="font-jp text-fg-emphasized m-0 text-[14px] font-bold">予定管理</h1>
+        <p className="text-fg-muted mt-1 text-[11px] leading-relaxed">
           取り込み済みの予定を一覧します。個別に「予定化」「予定化解除」すると、その判断はカレンダーごとの自動予定化設定より優先されます。
         </p>
       </header>
@@ -198,10 +198,10 @@ export function EventManagement({
               aria-selected={active}
               onClick={() => setFilter(m.key)}
               title={m.help}
-              className={`rounded-[4px] px-2.5 py-[3px] font-jp text-[11px] ${
+              className={`font-jp rounded-[4px] px-2.5 py-[3px] text-[11px] ${
                 active
                   ? "bg-bg-divider text-fg-emphasized"
-                  : "bg-transparent text-fg-weak hover:text-fg-subtle"
+                  : "text-fg-weak hover:text-fg-subtle bg-transparent"
               }`}
             >
               {m.label}
@@ -213,14 +213,14 @@ export function EventManagement({
       {error ? (
         <div
           role="alert"
-          className="mb-3 rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red"
+          className="text-accent-red mb-3 rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]"
         >
           {error}
         </div>
       ) : null}
 
       {filtered.length === 0 ? (
-        <p className="py-8 text-center text-[11px] text-fg-muted">
+        <p className="text-fg-muted py-8 text-center text-[11px]">
           {filter === "overridden"
             ? "個別指定している予定はまだありません。"
             : "取り込み済みの予定がありません。"}
@@ -231,7 +231,7 @@ export function EventManagement({
         <div className="space-y-4 pb-[80px]">
           {groups.map(([dateKey, items]) => (
             <section key={dateKey} aria-label={dateKey}>
-              <div className="mb-1 font-jp text-[10px] uppercase tracking-wider text-fg-faint">
+              <div className="font-jp text-fg-faint mb-1 text-[10px] tracking-wider uppercase">
                 {dateKey}
               </div>
               <ul role="list" className="m-0 list-none space-y-1.5 p-0">
@@ -300,12 +300,12 @@ function EventRow({
   );
 
   return (
-    <li className="flex items-start gap-3 rounded-md border border-bg-divider bg-bg-primary px-3 py-2">
+    <li className="border-bg-divider bg-bg-primary flex items-start gap-3 rounded-md border px-3 py-2">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           {event.source === EVENT_SOURCE.GOOGLE_CALENDAR ? <GoogleCalendarBadge size="sm" /> : null}
           <span
-            className={`rounded-[3px] border px-1 py-[1px] font-jp text-[9px] ${
+            className={`font-jp rounded-[3px] border px-1 py-px text-[9px] ${
               effectiveShown
                 ? "border-accent-blue/40 text-accent-blue"
                 : "border-bg-divider text-fg-weak"
@@ -315,7 +315,7 @@ function EventRow({
           </span>
           {overrideActive ? (
             <span
-              className={`rounded-[3px] border px-1 py-[1px] font-jp text-[9px] ${
+              className={`font-jp rounded-[3px] border px-1 py-px text-[9px] ${
                 isOverrideOfDefault
                   ? "border-accent-amber/50 text-accent-amber"
                   : "border-bg-divider text-fg-weak"
@@ -329,31 +329,31 @@ function EventRow({
               個別指定中
             </span>
           ) : null}
-          <span className="truncate text-[10px] text-fg-faint">{calendarLabel}</span>
+          <span className="text-fg-faint truncate text-[10px]">{calendarLabel}</span>
         </div>
         {onOpenEvent ? (
           <button
             type="button"
             onClick={() => onOpenEvent(event.id)}
-            className="mt-1 block w-full truncate text-left font-jp text-[12px] font-medium text-fg-emphasized hover:underline"
+            className="font-jp text-fg-emphasized mt-1 block w-full truncate text-left text-[12px] font-medium hover:underline"
             title={event.title}
           >
             {event.title}
           </button>
         ) : (
           <div
-            className="mt-1 truncate font-jp text-[12px] font-medium text-fg-emphasized"
+            className="font-jp text-fg-emphasized mt-1 truncate text-[12px] font-medium"
             title={event.title}
           >
             {event.title}
           </div>
         )}
-        <div className="mt-0.5 text-[10px] tabular-nums text-fg-weak">
+        <div className="text-fg-weak mt-0.5 text-[10px] tabular-nums">
           {isAllDay ? (
             <>
               <span
                 aria-label="終日"
-                className="mr-1.5 rounded-[3px] border border-bg-divider px-1 py-px font-jp text-[9px] text-fg-subtle"
+                className="border-bg-divider font-jp text-fg-subtle mr-1.5 rounded-[3px] border px-1 py-px text-[9px]"
               >
                 終日
               </span>
@@ -374,7 +374,7 @@ function EventRow({
             type="button"
             onClick={() => onToggle("none")}
             disabled={busy}
-            className="rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-weak disabled:opacity-60"
+            className="border-bg-divider font-jp text-fg-weak rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:opacity-60"
             title="個別指定を解除して、カレンダーの自動予定化設定に従う動作に戻す"
           >
             リセット
@@ -384,7 +384,7 @@ function EventRow({
           type="button"
           onClick={() => onToggle(next)}
           disabled={busy}
-          className="rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-subtle disabled:opacity-60"
+          className="border-bg-divider font-jp text-fg-subtle rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:opacity-60"
         >
           {buttonLabel}
         </button>
