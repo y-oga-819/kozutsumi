@@ -40,7 +40,8 @@ jobs:
       - name: Install Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # `latest` は GitHub API で最新版を引くため、rate limit で落ちることがある。固定して上げるときは手で更新する。
+          version: 3.7.0
 
       # pg_dump はサーバーと同じメジャーバージョン以上が必要。
       # Supabase 本番は PostgreSQL 17 にアップグレード済みなので 17 を入れる。
