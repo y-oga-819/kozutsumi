@@ -23,13 +23,13 @@
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.103.3",
     "@tanstack/react-query": "^5.99.1",
-    "next": "^16.2.6",
+    "next": "^16.4.5",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "sonner": "^2.0.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.59.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
@@ -45,6 +45,6 @@
     "prettier-plugin-tailwindcss": "^0.7.3",
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.2",
-    "vitest": "^4.1.4"
+    "vitest": "^4.1.12"
   }
 }
