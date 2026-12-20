@@ -34,7 +34,8 @@ jobs:
       - name: Install Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # `latest` は GitHub API で最新版を引くため、rate limit で落ちることがある。固定して上げるときは手で更新する。
+          version: 3.7.0
 
       # 本番 workflow と同じ理由で psql 17 を入れる (本番 / preview は同じ major version 前提)。
       - name: Install PostgreSQL 17 client tools

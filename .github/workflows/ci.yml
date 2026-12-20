@@ -149,7 +149,8 @@ jobs:
           fetch-depth: 0
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # `latest` は GitHub API で最新版を引くため、rate limit で落ちることがある。固定して上げるときは手で更新する。
+          version: 3.7.0
       - name: Start Supabase local stack (minimal)
         run: |
           supabase start \
@@ -331,7 +332,8 @@ jobs:
           cache: npm
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # `latest` は GitHub API で最新版を引くため、rate limit で落ちることがある。固定して上げるときは手で更新する。
+          version: 3.7.0
       # D-(1): docker daemon の layer 並列 DL を 3 → 20 に bump。
       # postgres image は layer が多く、標準の 3 並列だと pull が支配的になる。
       # daemon 設定を上書き → restart して supabase start 前に効かせる。
