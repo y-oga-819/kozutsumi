@@ -1,4 +1,5 @@
 import { expect, test } from "./fixtures";
+import { waitForReauthBanner } from "./startup-sync";
 
 /**
  * Phase 1 の golden path (ADR 0011 / Issue #46):
@@ -46,6 +47,10 @@ test("Phase 1 golden path", async ({ signedInPage: page }) => {
 
   // grip (cursor-grab クラスを持つ wrapper) を掴む必要がある。
   // 行外をクリックすると onClick (詳細を開く) が走ってしまうため。
+  // 起動時遅延同期の 401 で出る ReauthBanner がリストを押し下げる前に座標を測ると
+  // Grip を踏み外すので、バナーが出るのを待ってから測る (startup-sync.ts)。
+  await waitForReauthBanner(page);
+
   const gripB = rowB.locator(".cursor-grab").first();
   const gripBBox = await gripB.boundingBox();
   const rowABox = await rowA.boundingBox();
