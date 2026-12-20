@@ -29,7 +29,7 @@ export function SyncSkippedBanner() {
     <>
       <div
         role="alert"
-        className="flex items-center gap-3 border-b border-accent-amber/40 bg-accent-amber/10 px-4 py-2 text-[12px] text-fg-emphasized"
+        className="border-accent-amber/40 bg-accent-amber/10 text-fg-emphasized flex items-center gap-3 border-b px-4 py-2 text-[12px]"
       >
         <span className="flex-1">
           {skipped.length} 件の予定を取り込めませんでした (時刻情報が不正)
@@ -37,7 +37,7 @@ export function SyncSkippedBanner() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="rounded bg-accent-amber px-3 py-1 text-[11px] font-medium text-fg-invert transition-colors hover:opacity-90"
+          className="bg-accent-amber text-fg-invert rounded-sm px-3 py-1 text-[11px] font-medium transition-colors hover:opacity-90"
         >
           詳細
         </button>
@@ -45,7 +45,7 @@ export function SyncSkippedBanner() {
           type="button"
           onClick={dismiss}
           aria-label="バナーを閉じる"
-          className="text-fg-muted transition-colors hover:text-fg-emphasized"
+          className="text-fg-muted hover:text-fg-emphasized transition-colors"
         >
           ×
         </button>
@@ -78,28 +78,28 @@ function SyncSkippedDialog({ open, skipped, onClose }: SyncSkippedDialogProps) {
       role="dialog"
       aria-modal="true"
       aria-label="取り込めなかった予定"
-      className="fixed inset-0 z-[60] flex items-start justify-center bg-black/40 p-4 pt-[6vh]"
+      className="fixed inset-0 z-60 flex items-start justify-center bg-black/40 p-4 pt-[6vh]"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[80vh] w-full max-w-[560px] overflow-y-auto rounded-lg border border-bg-divider bg-bg-elevated p-5 shadow-xl"
+        className="border-bg-divider bg-bg-elevated relative max-h-[80vh] w-full max-w-[560px] overflow-y-auto rounded-lg border p-5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-baseline justify-between gap-2">
-          <h2 className="font-jp text-[14px] font-semibold text-fg-emphasized">
+          <h2 className="font-jp text-fg-emphasized text-[14px] font-semibold">
             取り込めなかった予定 ({skipped.length} 件)
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="閉じる"
-            className="text-[12px] text-fg-muted hover:text-fg-emphasized"
+            className="text-fg-muted hover:text-fg-emphasized text-[12px]"
           >
             閉じる
           </button>
         </div>
 
-        <p className="mb-4 text-[11px] leading-relaxed text-fg-muted">
+        <p className="text-fg-muted mb-4 text-[11px] leading-relaxed">
           以下の予定は時刻情報が不正なため取り込めませんでした。Google
           カレンダー側で時刻を直してから再同期すると取り込まれます。
         </p>
@@ -108,13 +108,13 @@ function SyncSkippedDialog({ open, skipped, onClose }: SyncSkippedDialogProps) {
           {skipped.map((s) => (
             <li
               key={`${s.externalCalendarId}:${s.externalId}`}
-              className="rounded-md border border-bg-divider bg-bg-surface p-3 text-[12px]"
+              className="border-bg-divider bg-bg-surface rounded-md border p-3 text-[12px]"
             >
-              <div className="font-jp text-[13px] font-medium text-fg-emphasized">
+              <div className="font-jp text-fg-emphasized text-[13px] font-medium">
                 {s.title ?? "(タイトルなし)"}
               </div>
-              <div className="mt-1 text-[11px] text-fg-muted">{REASON_LABEL[s.reason]}</div>
-              <div className="mt-1 truncate text-[10px] text-fg-muted">
+              <div className="text-fg-muted mt-1 text-[11px]">{REASON_LABEL[s.reason]}</div>
+              <div className="text-fg-muted mt-1 truncate text-[10px]">
                 カレンダー: {s.externalCalendarId}
               </div>
             </li>
@@ -126,7 +126,7 @@ function SyncSkippedDialog({ open, skipped, onClose }: SyncSkippedDialogProps) {
             href="https://calendar.google.com/"
             target="_blank"
             rel="noreferrer noopener"
-            className="rounded bg-bg-divider px-3 py-1.5 text-[11px] font-medium text-fg-emphasized transition-colors hover:bg-bg-divider/70"
+            className="bg-bg-divider text-fg-emphasized hover:bg-bg-divider/70 rounded-sm px-3 py-1.5 text-[11px] font-medium transition-colors"
           >
             Google カレンダーを開く
           </a>

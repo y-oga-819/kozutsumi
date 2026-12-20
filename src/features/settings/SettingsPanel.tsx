@@ -76,43 +76,43 @@ export function SettingsPanel({
       role="dialog"
       aria-modal="true"
       aria-label="設定"
-      className="fixed inset-0 z-[60] flex items-start justify-center bg-black/40 p-4 pt-[6vh]"
+      className="fixed inset-0 z-60 flex items-start justify-center bg-black/40 p-4 pt-[6vh]"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[80vh] w-full max-w-[560px] overflow-y-auto rounded-lg border border-bg-divider bg-bg-elevated p-5 shadow-xl"
+        className="border-bg-divider bg-bg-elevated relative max-h-[80vh] w-full max-w-[560px] overflow-y-auto rounded-lg border p-5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-baseline justify-between gap-2">
-          <h2 className="font-jp text-[14px] font-semibold text-fg-emphasized">設定</h2>
+          <h2 className="font-jp text-fg-emphasized text-[14px] font-semibold">設定</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="閉じる"
-            className="text-[12px] text-fg-muted hover:text-fg-emphasized"
+            className="text-fg-muted hover:text-fg-emphasized text-[12px]"
           >
             閉じる
           </button>
         </div>
 
         <section aria-label="カレンダー連携" className="mt-2">
-          <h3 className="mb-2 text-[12px] font-semibold text-fg-emphasized">カレンダー連携</h3>
-          <p className="mb-3 text-[11px] leading-relaxed text-fg-muted">
+          <h3 className="text-fg-emphasized mb-2 text-[12px] font-semibold">カレンダー連携</h3>
+          <p className="text-fg-muted mb-3 text-[11px] leading-relaxed">
             取り込み対象のカレンダーと、自動でタイムラインに表示するかを設定します。
           </p>
 
           {needsReauth ? (
-            <div className="mb-3 rounded-md border border-accent-amber/40 bg-accent-amber/10 px-3 py-2 text-[11px] text-fg-emphasized">
+            <div className="border-accent-amber/40 bg-accent-amber/10 text-fg-emphasized mb-3 rounded-md border px-3 py-2 text-[11px]">
               Google と連携し直してから一覧を取得してください。
             </div>
           ) : null}
 
           <div className="space-y-2">
-            <div className="text-[11px] font-medium text-fg-muted">取り込み中</div>
+            <div className="text-fg-muted text-[11px] font-medium">取り込み中</div>
             {subscriptionsQuery.isLoading ? (
-              <p className="text-[11px] text-fg-muted">読み込み中…</p>
+              <p className="text-fg-muted text-[11px]">読み込み中…</p>
             ) : subscriptions.length === 0 ? (
-              <p className="text-[11px] text-fg-muted">まだ何も取り込んでいません。</p>
+              <p className="text-fg-muted text-[11px]">まだ何も取り込んでいません。</p>
             ) : (
               <ul role="list" className="m-0 list-none space-y-1.5 p-0">
                 {subscriptions.map((s) => (
@@ -136,11 +136,11 @@ export function SettingsPanel({
           </div>
 
           <div className="mt-4 space-y-2">
-            <div className="text-[11px] font-medium text-fg-muted">追加できるカレンダー</div>
+            <div className="text-fg-muted text-[11px] font-medium">追加できるカレンダー</div>
             {calendarListQuery.isLoading ? (
-              <p className="text-[11px] text-fg-muted">Google から取得中…</p>
+              <p className="text-fg-muted text-[11px]">Google から取得中…</p>
             ) : candidates.length === 0 ? (
-              <p className="text-[11px] text-fg-muted">追加できる候補はありません。</p>
+              <p className="text-fg-muted text-[11px]">追加できる候補はありません。</p>
             ) : (
               <ul role="list" className="m-0 list-none space-y-1.5 p-0">
                 {candidates.map((c) => (
@@ -185,24 +185,24 @@ function SubscriptionRow({
   const [confirmingUnsubscribe, setConfirmingUnsubscribe] = useState(false);
   const label = subscription.displayName ?? subscription.externalCalendarId;
   return (
-    <li className="rounded-md border border-bg-divider bg-bg-primary px-3 py-2">
+    <li className="border-bg-divider bg-bg-primary rounded-md border px-3 py-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div
-            className="truncate font-jp text-[12px] font-medium text-fg-emphasized"
+            className="font-jp text-fg-emphasized truncate text-[12px] font-medium"
             title={label}
           >
             {label}
           </div>
           <div
-            className="mt-0.5 truncate text-[10px] text-fg-muted"
+            className="text-fg-muted mt-0.5 truncate text-[10px]"
             title={subscription.externalAccountIdentifier}
           >
             {subscription.externalAccountIdentifier}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <label className="flex items-center gap-1.5 text-[11px] text-fg-muted">
+          <label className="text-fg-muted flex items-center gap-1.5 text-[11px]">
             <input
               type="checkbox"
               checked={subscription.autoPromoteToTimeline}
@@ -225,7 +225,7 @@ function SubscriptionRow({
                 onUnsubscribe();
               }}
               disabled={busy}
-              className="rounded bg-accent-amber/80 px-2 py-0.5 text-[10px] font-medium text-bg-primary hover:bg-accent-amber disabled:opacity-60"
+              className="bg-accent-amber/80 text-bg-primary hover:bg-accent-amber rounded-sm px-2 py-0.5 text-[10px] font-medium disabled:opacity-60"
             >
               解除
             </button>
@@ -233,7 +233,7 @@ function SubscriptionRow({
               type="button"
               onClick={() => setConfirmingUnsubscribe(false)}
               disabled={busy}
-              className="rounded border border-bg-divider px-2 py-0.5 text-[10px] text-fg-muted hover:text-fg-emphasized"
+              className="border-bg-divider text-fg-muted hover:text-fg-emphasized rounded-sm border px-2 py-0.5 text-[10px]"
             >
               キャンセル
             </button>
@@ -243,7 +243,7 @@ function SubscriptionRow({
             type="button"
             onClick={() => setConfirmingUnsubscribe(true)}
             disabled={busy}
-            className="text-[10px] text-fg-muted hover:text-accent-amber disabled:opacity-60"
+            className="text-fg-muted hover:text-accent-amber text-[10px] disabled:opacity-60"
           >
             取り込み解除
           </button>
@@ -265,11 +265,11 @@ function CandidateRow({
   const [autoPromote, setAutoPromote] = useState(true);
   const label = item.summary ?? item.id;
   return (
-    <li className="rounded-md border border-bg-divider bg-bg-primary px-3 py-2">
+    <li className="border-bg-divider bg-bg-primary rounded-md border px-3 py-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div
-            className="flex items-center gap-2 truncate font-jp text-[12px] font-medium text-fg-emphasized"
+            className="font-jp text-fg-emphasized flex items-center gap-2 truncate text-[12px] font-medium"
             title={label}
           >
             {item.backgroundColor ? (
@@ -281,19 +281,19 @@ function CandidateRow({
             ) : null}
             <span className="truncate">{label}</span>
             {item.primary ? (
-              <span className="shrink-0 rounded border border-bg-divider px-1 text-[9px] text-fg-muted">
+              <span className="border-bg-divider text-fg-muted shrink-0 rounded-sm border px-1 text-[9px]">
                 primary
               </span>
             ) : null}
           </div>
           {item.description ? (
-            <div className="mt-0.5 truncate text-[10px] text-fg-muted" title={item.description}>
+            <div className="text-fg-muted mt-0.5 truncate text-[10px]" title={item.description}>
               {item.description}
             </div>
           ) : null}
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <label className="flex items-center gap-1.5 text-[10px] text-fg-muted">
+          <label className="text-fg-muted flex items-center gap-1.5 text-[10px]">
             <input
               type="checkbox"
               checked={autoPromote}
@@ -307,7 +307,7 @@ function CandidateRow({
             type="button"
             onClick={() => onSubscribe(autoPromote)}
             disabled={disabled}
-            className="rounded bg-accent-blue/90 px-2 py-0.5 text-[10px] font-medium text-bg-primary hover:bg-accent-blue disabled:opacity-60"
+            className="bg-accent-blue/90 text-bg-primary hover:bg-accent-blue rounded-sm px-2 py-0.5 text-[10px] font-medium disabled:opacity-60"
           >
             取り込む
           </button>
@@ -395,25 +395,25 @@ function RulesSection({
   };
 
   return (
-    <section aria-label="繰り返し予定化のルール" className="mt-6 border-t border-bg-divider pt-4">
-      <h3 className="mb-2 text-[12px] font-semibold text-fg-emphasized">繰り返し予定化のルール</h3>
-      <p className="mb-3 text-[11px] leading-relaxed text-fg-muted">
+    <section aria-label="繰り返し予定化のルール" className="border-bg-divider mt-6 border-t pt-4">
+      <h3 className="text-fg-emphasized mb-2 text-[12px] font-semibold">繰り返し予定化のルール</h3>
+      <p className="text-fg-muted mb-3 text-[11px] leading-relaxed">
         「これ以降」「すべて」を選んで保存した、繰り返し予定への方針一覧です。削除すると、以降に取り込まれる新しい予定は既定の動作に戻ります（既に取り込み済みの個別予定の状態は変わりません）。
       </p>
 
       {error ? (
         <div
           role="alert"
-          className="mb-2 rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red"
+          className="text-accent-red mb-2 rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]"
         >
           {error}
         </div>
       ) : null}
 
       {rulesQuery.isLoading ? (
-        <p className="text-[11px] text-fg-muted">読み込み中…</p>
+        <p className="text-fg-muted text-[11px]">読み込み中…</p>
       ) : rules.length === 0 ? (
-        <p className="text-[11px] text-fg-muted">登録されているルールはまだありません。</p>
+        <p className="text-fg-muted text-[11px]">登録されているルールはまだありません。</p>
       ) : (
         <ul role="list" className="m-0 list-none space-y-1.5 p-0">
           {rules.map((rule) => {
@@ -430,12 +430,12 @@ function RulesSection({
             return (
               <li
                 key={rule.id}
-                className="flex items-start gap-3 rounded-md border border-bg-divider bg-bg-primary px-3 py-2"
+                className="border-bg-divider bg-bg-primary flex items-start gap-3 rounded-md border px-3 py-2"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`rounded-[3px] border px-1 py-[1px] font-jp text-[9px] ${
+                      className={`font-jp rounded-[3px] border px-1 py-px text-[9px] ${
                         rule.overrideValue === "shown"
                           ? "border-accent-blue/40 text-accent-blue"
                           : "border-bg-divider text-fg-weak"
@@ -443,15 +443,15 @@ function RulesSection({
                     >
                       {valueLabel}
                     </span>
-                    <span className="truncate text-[10px] text-fg-faint">{calendarLabel}</span>
+                    <span className="text-fg-faint truncate text-[10px]">{calendarLabel}</span>
                   </div>
                   <div
-                    className="mt-1 truncate font-jp text-[12px] font-medium text-fg-emphasized"
+                    className="font-jp text-fg-emphasized mt-1 truncate text-[12px] font-medium"
                     title={recurringTitle}
                   >
                     {recurringTitle}
                   </div>
-                  <div className="mt-0.5 text-[10px] text-fg-weak">
+                  <div className="text-fg-weak mt-0.5 text-[10px]">
                     {scopeLabel}
                     {rule.scope === "this_and_following" && rule.fromStartTime
                       ? ` ・ ${localDateOf(rule.fromStartTime)} ${formatClock(rule.fromStartTime)} 以降`
@@ -463,7 +463,7 @@ function RulesSection({
                     type="button"
                     onClick={() => handleDelete(rule.id)}
                     disabled={deleteMutation.isPending}
-                    className="rounded-[4px] border border-bg-divider bg-transparent px-2.5 py-[3px] font-jp text-[10px] text-fg-subtle disabled:opacity-60"
+                    className="border-bg-divider font-jp text-fg-subtle rounded-[4px] border bg-transparent px-2.5 py-[3px] text-[10px] disabled:opacity-60"
                   >
                     ルール削除
                   </button>

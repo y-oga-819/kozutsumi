@@ -53,21 +53,21 @@ export function DayTimeline({
   const firstFutureIdx = sortedEvents.findIndex((e) => minutesOfDay(e.startTime) > nowMin);
 
   return (
-    <section aria-label="本日のタイムライン" className="px-4 pb-1 pt-3.5">
+    <section aria-label="本日のタイムライン" className="px-4 pt-3.5 pb-1">
       <div className="mb-2.5 flex items-baseline gap-2">
         <div
           aria-hidden="true"
-          className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-accent-green"
+          className="bg-accent-green h-1.5 w-1.5 shrink-0 animate-pulse rounded-full"
         />
-        <span className="font-jp text-[11px] text-fg-subtle">{formatDate(today)}</span>
-        <span className="text-[11px] tabular-nums text-fg-emphasized">{fmtMin(nowMin)}</span>
+        <span className="font-jp text-fg-subtle text-[11px]">{formatDate(today)}</span>
+        <span className="text-fg-emphasized text-[11px] tabular-nums">{fmtMin(nowMin)}</span>
         {currentSlot?.type === "free" && (
-          <span className="text-[10px] text-accent-green">
+          <span className="text-accent-green text-[10px]">
             空き {fmtDuration(minutesUntilNext)}
           </span>
         )}
         {currentSlot?.type === "event" && (
-          <span className="text-[10px] text-accent-amber">{currentSlot.event.title}中</span>
+          <span className="text-accent-amber text-[10px]">{currentSlot.event.title}中</span>
         )}
       </div>
 

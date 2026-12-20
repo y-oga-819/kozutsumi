@@ -40,8 +40,8 @@ export function EventCard({ event, nowMin, isNextCandidate, onClick }: EventCard
   return (
     <div
       onClick={onClick}
-      className={`cursor-pointer rounded-md bg-bg-muted transition-[background] duration-100 hover:bg-bg-hover ${
-        isNext ? "px-3 pb-2.5 pt-2" : "px-3 py-2"
+      className={`bg-bg-muted hover:bg-bg-hover cursor-pointer rounded-md transition-[background] duration-100 ${
+        isNext ? "px-3 pt-2 pb-2.5" : "px-3 py-2"
       } ${isPast ? "opacity-40" : "opacity-100"}`}
       style={{
         borderLeft: `3px solid ${isPast ? evColor + "40" : evColor}`,
@@ -51,35 +51,35 @@ export function EventCard({ event, nowMin, isNextCandidate, onClick }: EventCard
         {isAllDay ? (
           <span
             aria-label="終日"
-            className="shrink-0 rounded-[3px] border border-bg-divider px-1.5 py-px font-jp text-[9px] text-fg-subtle"
+            className="border-bg-divider font-jp text-fg-subtle shrink-0 rounded-[3px] border px-1.5 py-px text-[9px]"
           >
             終日
           </span>
         ) : isDeadline ? (
           <span
             aria-label={`${formatClock(event.startTime)} 締切`}
-            className="shrink-0 text-[10px] tabular-nums text-fg-weak"
+            className="text-fg-weak shrink-0 text-[10px] tabular-nums"
           >
             ⏰ {formatClock(event.startTime)}
           </span>
         ) : (
           <>
-            <span className="shrink-0 text-[10px] tabular-nums text-fg-weak">
+            <span className="text-fg-weak shrink-0 text-[10px] tabular-nums">
               {formatClock(event.startTime)}–{formatClock(event.endTime)}
             </span>
-            <span className="shrink-0 text-[9px] text-fg-faint">
+            <span className="text-fg-faint shrink-0 text-[9px]">
               ({fmtDuration(evEnd - evStart)})
             </span>
           </>
         )}
         {isAllDay && allDayDayCount(event) > 1 ? (
-          <span className="shrink-0 text-[9px] tabular-nums text-fg-faint">
+          <span className="text-fg-faint shrink-0 text-[9px] tabular-nums">
             ({formatAllDayRange(event)})
           </span>
         ) : null}
         <span
-          className={`flex-1 truncate font-jp text-[11px] ${
-            isNow ? "font-medium text-fg-emphasized" : "font-normal text-fg-muted"
+          className={`font-jp flex-1 truncate text-[11px] ${
+            isNow ? "text-fg-emphasized font-medium" : "text-fg-muted font-normal"
           }`}
         >
           {event.title}
@@ -120,12 +120,12 @@ export function EventCard({ event, nowMin, isNextCandidate, onClick }: EventCard
           </svg>
         )}
         {isNow && (
-          <span className="shrink-0 rounded-[3px] bg-[#22c55e18] px-[5px] py-px text-[8px] text-accent-green">
+          <span className="text-accent-green shrink-0 rounded-[3px] bg-[#22c55e18] px-[5px] py-px text-[8px]">
             NOW
           </span>
         )}
         {isNext && (
-          <span className="shrink-0 rounded-[3px] bg-[#58A6FF15] px-[5px] py-px text-[8px] font-medium text-accent-blue">
+          <span className="text-accent-blue shrink-0 rounded-[3px] bg-[#58A6FF15] px-[5px] py-px text-[8px] font-medium">
             NEXT
           </span>
         )}
@@ -138,10 +138,10 @@ export function EventCard({ event, nowMin, isNextCandidate, onClick }: EventCard
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className={`inline-flex items-center gap-[5px] rounded-[5px] px-2.5 py-1 font-jp text-[10px] font-medium no-underline transition-[filter] duration-150 hover:brightness-125 ${
+            className={`font-jp inline-flex items-center gap-[5px] rounded-[5px] px-2.5 py-1 text-[10px] font-medium no-underline transition-[filter] duration-150 hover:brightness-125 ${
               isZoom
-                ? "border border-[#2D8CFF30] bg-[#2D8CFF20] text-accent-zoomFg"
-                : "border border-[#00AC4725] bg-[#00AC4718] text-accent-meetFg"
+                ? "text-accent-zoomFg border border-[#2D8CFF30] bg-[#2D8CFF20]"
+                : "text-accent-meetFg border border-[#00AC4725] bg-[#00AC4718]"
             }`}
           >
             <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
@@ -163,7 +163,7 @@ export function EventCard({ event, nowMin, isNextCandidate, onClick }: EventCard
             </svg>
             {meetLabel}に参加
           </a>
-          {hasAttachments && <span className="font-jp text-[9px] text-fg-weak">資料あり</span>}
+          {hasAttachments && <span className="font-jp text-fg-weak text-[9px]">資料あり</span>}
         </div>
       )}
     </div>

@@ -49,7 +49,7 @@ export function CorrectedEstimate({ estimate, taskSize, variant }: Props) {
   if (estimate.correctedMinutes === null) {
     // 補正なし: 元値だけ、従来通り faint で表示する (UI 後退無し)。
     return (
-      <span aria-label="見積もり" className={`${mainSizeClass} tabular-nums text-fg-faint`}>
+      <span aria-label="見積もり" className={`${mainSizeClass} text-fg-faint tabular-nums`}>
         {fmtDuration(estimate.rawMinutes)}
       </span>
     );
@@ -59,13 +59,13 @@ export function CorrectedEstimate({ estimate, taskSize, variant }: Props) {
   const rawLabel = `あなたの見積もり ${fmtDuration(estimate.rawMinutes)}`;
   return (
     <span aria-label="見積もり" className="inline-flex items-baseline gap-1">
-      <span aria-label={correctedLabel} className={`${mainSizeClass} tabular-nums text-fg-muted`}>
+      <span aria-label={correctedLabel} className={`${mainSizeClass} text-fg-muted tabular-nums`}>
         {fmtDuration(estimate.correctedMinutes)}
       </span>
       <span aria-hidden="true" className={`${rawSizeClass} text-fg-faint`}>
         ·
       </span>
-      <span aria-label={rawLabel} className={`${rawSizeClass} tabular-nums text-fg-faint`}>
+      <span aria-label={rawLabel} className={`${rawSizeClass} text-fg-faint tabular-nums`}>
         {fmtDuration(estimate.rawMinutes)}
       </span>
     </span>

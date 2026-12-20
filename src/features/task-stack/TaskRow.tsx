@@ -84,7 +84,7 @@ export function TaskRow({
   return (
     <div
       onClick={onClick}
-      className={`mx-4 cursor-pointer border-b border-bg-elevated px-2.5 py-2 transition-opacity duration-150 ${
+      className={`border-bg-elevated mx-4 cursor-pointer border-b px-2.5 py-2 transition-opacity duration-150 ${
         isBeingDragged ? "opacity-30" : "opacity-100"
       }`}
     >
@@ -104,16 +104,16 @@ export function TaskRow({
           className="h-1.5 w-1.5 shrink-0 rounded-full opacity-70"
           style={{ background: proj.color }}
         />
-        <span className="flex-1 truncate font-jp text-[12px] text-fg-muted">{task.title}</span>
+        <span className="font-jp text-fg-muted flex-1 truncate text-[12px]">{task.title}</span>
         {(estimate || task.taskSize) && (
           <CorrectedEstimate estimate={estimate} taskSize={task.taskSize} variant="row" />
         )}
       </div>
       {/* Row 2: dep event (右詰) */}
       {dep && (
-        <div className="ml-[26px] mt-1 flex items-center justify-end">
+        <div className="mt-1 ml-[26px] flex items-center justify-end">
           <span
-            className={`max-w-[180px] truncate rounded-[3px] px-1.5 py-px font-jp text-[8px] text-accent-amber ${
+            className={`font-jp text-accent-amber max-w-[180px] truncate rounded-[3px] px-1.5 py-px text-[8px] ${
               depImminent ? "bg-[#E85D0440] font-semibold" : "bg-[#E85D0415]"
             }`}
             title={`${dep.title} (${formatRelativeTime(dep.startTime, new Date(now))})`}
@@ -124,7 +124,7 @@ export function TaskRow({
       )}
       {/* Row 3: ⤷ 親 (左) + progress | status pill (右) */}
       {(showProgress || showStatusPill) && (
-        <div className="ml-[26px] mt-1 flex items-center gap-2">
+        <div className="mt-1 ml-[26px] flex items-center gap-2">
           {showProgress && parent ? (
             <span
               role="button"
@@ -139,7 +139,7 @@ export function TaskRow({
                   : undefined
               }
               onClick={(e) => e.stopPropagation()}
-              className={`min-w-0 flex-1 truncate font-jp text-[9px] ${
+              className={`font-jp min-w-0 flex-1 truncate text-[9px] ${
                 onGroupPointerDown ? "cursor-grab touch-none" : ""
               }`}
               style={{ color: `${getProject(projectsById, parent.projectId).color}cc` }}

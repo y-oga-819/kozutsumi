@@ -44,13 +44,13 @@ function EventSlot({
     >
       {isCurrent && (
         <div
-          className="absolute bottom-0 top-0 z-[2] w-0.5 bg-accent-green"
+          className="bg-accent-green absolute top-0 bottom-0 z-2 w-0.5"
           style={{ left: `${nowPct}%` }}
         />
       )}
       {widthPct > 4 && (
         <span
-          className={`whitespace-nowrap text-[7px] tabular-nums opacity-80 ${
+          className={`text-[7px] whitespace-nowrap tabular-nums opacity-80 ${
             isPast ? "text-fg-weak" : "text-fg-emphasized"
           }`}
         >
@@ -68,20 +68,20 @@ function FreeSlot({ widthPct, isPast, isCurrent, nowPct, label }: SlotDisplayPro
         isPast
           ? "bg-bg-past"
           : isCurrent
-            ? "rounded-[3px] border border-[#22c55e30] bg-bg-current"
+            ? "bg-bg-current rounded-[3px] border border-[#22c55e30]"
             : "bg-bg-slot"
       }`}
       style={{ width: `${widthPct}%` }}
     >
       {isCurrent && (
         <div
-          className="absolute bottom-0 top-0 z-[2] w-0.5 bg-accent-green"
+          className="bg-accent-green absolute top-0 bottom-0 z-2 w-0.5"
           style={{ left: `${nowPct}%` }}
         />
       )}
       {widthPct > 4 && (
         <span
-          className={`whitespace-nowrap text-[7px] tabular-nums ${
+          className={`text-[7px] whitespace-nowrap tabular-nums ${
             isPast ? "text-bg-divider" : isCurrent ? "text-accent-green" : "text-fg-faint"
           }`}
         >
@@ -102,7 +102,7 @@ type TimelineBarProps = {
 export function TimelineBar({ slots, nowMin, dayStart, dayEnd }: TimelineBarProps) {
   return (
     <>
-      <div className="flex h-7 gap-0.5 overflow-hidden rounded-[5px] bg-bg-elevated">
+      <div className="bg-bg-elevated flex h-7 gap-0.5 overflow-hidden rounded-[5px]">
         {slots.map((slot, i) => {
           const widthPct = (slot.duration / (dayEnd - dayStart)) * 100;
           const isPast = slot.end <= nowMin;
@@ -120,7 +120,7 @@ export function TimelineBar({ slots, nowMin, dayStart, dayEnd }: TimelineBarProp
 
       <div className="flex justify-between px-0.5 pt-[3px]">
         {computeTimeLabels(dayStart, dayEnd).map((h) => (
-          <span key={h} className="text-[8px] tabular-nums text-fg-faint">
+          <span key={h} className="text-fg-faint text-[8px] tabular-nums">
             {h}:00
           </span>
         ))}

@@ -43,7 +43,7 @@ export function renderMarkdown(md: string | null | undefined): ReactNode[] | nul
       elements.push(
         <div
           key={key++}
-          className={`mb-1.5 font-jp font-semibold text-fg-emphasized ${topMarginClass} ${headingSizeClass[level]}`}
+          className={`font-jp text-fg-emphasized mb-1.5 font-semibold ${topMarginClass} ${headingSizeClass[level]}`}
           dangerouslySetInnerHTML={{ __html: inlineStyle(hMatch[2]) }}
         />,
       );
@@ -55,7 +55,7 @@ export function renderMarkdown(md: string | null | undefined): ReactNode[] | nul
       elements.push(
         <div
           key={key++}
-          className="my-1.5 border-l-2 border-fg-faint pl-2.5 font-jp text-[12px] italic text-fg-subtle"
+          className="border-fg-faint font-jp text-fg-subtle my-1.5 border-l-2 pl-2.5 text-[12px] italic"
           dangerouslySetInnerHTML={{ __html: inlineStyle(line.slice(2)) }}
         />,
       );
@@ -75,9 +75,9 @@ export function renderMarkdown(md: string | null | undefined): ReactNode[] | nul
       elements.push(
         <pre
           key={key++}
-          className="my-1.5 overflow-auto whitespace-pre rounded-md border border-bg-divider bg-bg-elevated px-3 py-2.5 text-[11px] leading-[1.5] text-fg-muted"
+          className="border-bg-divider bg-bg-elevated text-fg-muted my-1.5 overflow-auto rounded-md border px-3 py-2.5 text-[11px] leading-normal whitespace-pre"
         >
-          {lang && <div className="mb-1 text-[9px] text-fg-weak">{lang}</div>}
+          {lang && <div className="text-fg-weak mb-1 text-[9px]">{lang}</div>}
           {codeLines.join("\n")}
         </pre>,
       );
@@ -98,11 +98,11 @@ export function renderMarkdown(md: string | null | undefined): ReactNode[] | nul
           {items.map((it, j) => (
             <div
               key={j}
-              className={`flex gap-1.5 py-0.5 font-jp text-[12px] text-fg-muted ${
+              className={`font-jp text-fg-muted flex gap-1.5 py-0.5 text-[12px] ${
                 it.indent ? "ml-4" : "ml-0"
               }`}
             >
-              <span className="shrink-0 text-fg-weak">•</span>
+              <span className="text-fg-weak shrink-0">•</span>
               <span dangerouslySetInnerHTML={{ __html: inlineStyle(it.text) }} />
             </div>
           ))}
@@ -120,8 +120,8 @@ export function renderMarkdown(md: string | null | undefined): ReactNode[] | nul
       elements.push(
         <div key={key++} className="my-1">
           {items.map((it, j) => (
-            <div key={j} className="flex gap-1.5 py-0.5 font-jp text-[12px] text-fg-muted">
-              <span className="min-w-[16px] shrink-0 text-right text-fg-weak">{j + 1}.</span>
+            <div key={j} className="font-jp text-fg-muted flex gap-1.5 py-0.5 text-[12px]">
+              <span className="text-fg-weak min-w-[16px] shrink-0 text-right">{j + 1}.</span>
               <span dangerouslySetInnerHTML={{ __html: inlineStyle(it) }} />
             </div>
           ))}
@@ -133,7 +133,7 @@ export function renderMarkdown(md: string | null | undefined): ReactNode[] | nul
     elements.push(
       <p
         key={key++}
-        className="my-1 font-jp text-[12px] leading-[1.7] text-fg-muted"
+        className="font-jp text-fg-muted my-1 text-[12px] leading-[1.7]"
         dangerouslySetInnerHTML={{ __html: inlineStyle(line) }}
       />,
     );

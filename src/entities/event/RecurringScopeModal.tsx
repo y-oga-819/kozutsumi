@@ -84,17 +84,17 @@ export function RecurringScopeModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="fixed inset-0 z-[210] flex items-center justify-center"
+      className="fixed inset-0 z-210 flex items-center justify-center"
     >
       <div
         onClick={pending ? undefined : onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-[4px]"
+        className="absolute inset-0 bg-black/60 backdrop-blur-xs"
       />
-      <div className="relative w-[min(420px,calc(100vw-32px))] rounded-lg border border-bg-divider bg-bg-elevated p-5 shadow-xl">
-        <h3 id={titleId} className="m-0 font-jp text-[13px] font-semibold text-fg-strong">
+      <div className="border-bg-divider bg-bg-elevated relative w-[min(420px,calc(100vw-32px))] rounded-lg border p-5 shadow-xl">
+        <h3 id={titleId} className="font-jp text-fg-strong m-0 text-[13px] font-semibold">
           繰り返し予定の{verb}
         </h3>
-        <p className="mt-2 text-[11px] leading-relaxed text-fg-muted">
+        <p className="text-fg-muted mt-2 text-[11px] leading-relaxed">
           この予定は繰り返しの一部です。どの範囲に{verb}を適用しますか?
         </p>
         <div className="mt-4 flex flex-col gap-2">
@@ -126,12 +126,12 @@ export function RecurringScopeModal({
                 <span className="block font-semibold">
                   {c.title}
                   {isClicked ? (
-                    <span className="ml-2 font-jp text-[10px] font-normal text-accent-blue">
+                    <span className="font-jp text-accent-blue ml-2 text-[10px] font-normal">
                       処理中…
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-0.5 block text-[10px] text-fg-muted">{c.description}</span>
+                <span className="text-fg-muted mt-0.5 block text-[10px]">{c.description}</span>
               </button>
             );
           })}
@@ -141,7 +141,7 @@ export function RecurringScopeModal({
             type="button"
             disabled={pending}
             onClick={onClose}
-            className="rounded border border-bg-divider bg-transparent px-3 py-1.5 font-jp text-[11px] text-fg-subtle disabled:opacity-60"
+            className="border-bg-divider font-jp text-fg-subtle rounded-sm border bg-transparent px-3 py-1.5 text-[11px] disabled:opacity-60"
           >
             キャンセル
           </button>

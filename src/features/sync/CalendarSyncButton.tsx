@@ -19,7 +19,7 @@ export function CalendarSyncButton({ isPending, lastSyncedAt, onClick }: Calenda
       disabled={isPending}
       aria-label="カレンダーを同期"
       title={tooltip}
-      className="flex h-7 items-center gap-1.5 rounded-md border border-bg-divider bg-bg-elevated px-2.5 text-[11px] font-medium text-fg-muted transition-colors hover:text-fg-emphasized disabled:opacity-60"
+      className="border-bg-divider bg-bg-elevated text-fg-muted hover:text-fg-emphasized flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-[11px] font-medium transition-colors disabled:opacity-60"
     >
       <SyncIcon spinning={isPending} />
       <span>{isPending ? "同期中..." : "同期"}</span>

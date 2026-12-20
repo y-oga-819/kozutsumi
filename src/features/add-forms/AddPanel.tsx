@@ -55,12 +55,12 @@ export function AddPanel({
       role="dialog"
       aria-modal="true"
       aria-label="追加メニュー"
-      className="fixed inset-0 z-[210] flex flex-col"
+      className="fixed inset-0 z-210 flex flex-col"
     >
-      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-[4px]" />
-      <div className="relative mt-auto flex max-h-[85vh] animate-panel-slide-up flex-col rounded-t-2xl bg-bg-surface">
-        <div className="flex justify-center pb-1 pt-2.5">
-          <div className="h-[3px] w-8 rounded-[2px] bg-bg-divider" />
+      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
+      <div className="animate-panel-slide-up bg-bg-surface relative mt-auto flex max-h-[85vh] flex-col rounded-t-2xl">
+        <div className="flex justify-center pt-2.5 pb-1">
+          <div className="bg-bg-divider h-[3px] w-8 rounded-[2px]" />
         </div>
 
         <div role="tablist" aria-label="追加メニュー" className="flex gap-1 px-4 pt-1">
@@ -73,8 +73,8 @@ export function AddPanel({
                 aria-selected={active}
                 key={t.key}
                 onClick={() => setTab(t.key)}
-                className={`rounded-t-md px-3 py-1.5 font-jp text-[11px] font-medium ${
-                  active ? "bg-bg-elevated text-fg-emphasized" : "bg-transparent text-fg-weak"
+                className={`font-jp rounded-t-md px-3 py-1.5 text-[11px] font-medium ${
+                  active ? "bg-bg-elevated text-fg-emphasized" : "text-fg-weak bg-transparent"
                 }`}
               >
                 {t.label}
@@ -83,9 +83,9 @@ export function AddPanel({
           })}
         </div>
 
-        <div className="mx-4 h-px bg-bg-border" />
+        <div className="bg-bg-border mx-4 h-px" />
 
-        <div className="flex-1 overflow-auto px-5 pb-6 pt-4">
+        <div className="flex-1 overflow-auto px-5 pt-4 pb-6">
           {tab === "task" ? (
             // #170 / ADR 0039: project は任意化された。projects.length === 0 でも
             // タスクは未指定 (Inbox 的) で登録できる。
@@ -106,7 +106,7 @@ export function AddPanel({
               ) : null}
               <div className="flex flex-col gap-2">
                 {projects.length > 0 ? (
-                  <span className="font-jp text-[10px] text-fg-weak">新しいプロジェクト</span>
+                  <span className="font-jp text-fg-weak text-[10px]">新しいプロジェクト</span>
                 ) : null}
                 <ProjectForm onSubmit={onCreateProject} onClose={onClose} />
               </div>
@@ -127,7 +127,7 @@ function ProjectList({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="font-jp text-[10px] text-fg-weak">既存プロジェクト</span>
+      <span className="font-jp text-fg-weak text-[10px]">既存プロジェクト</span>
       <ul className="flex flex-col gap-1">
         {projects.map((p) => (
           <li key={p.id}>
@@ -136,12 +136,12 @@ function ProjectList({
               onClick={() => onOpen?.(p.id)}
               disabled={!onOpen}
               aria-label={`${p.name} を編集`}
-              className="flex w-full items-center gap-2 rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-left transition-colors hover:bg-bg-divider disabled:cursor-default disabled:hover:bg-bg-elevated"
+              className="border-bg-divider bg-bg-elevated hover:bg-bg-divider disabled:hover:bg-bg-elevated flex w-full items-center gap-2 rounded-sm border px-3 py-2 text-left transition-colors disabled:cursor-default"
             >
               <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
-              <span className="flex-1 font-jp text-[12px] text-fg-default">{p.name}</span>
+              <span className="font-jp text-fg-default flex-1 text-[12px]">{p.name}</span>
               {p.isPrimary ? (
-                <span className="rounded bg-bg-divider px-1.5 py-px font-jp text-[9px] text-fg-muted">
+                <span className="bg-bg-divider font-jp text-fg-muted rounded-sm px-1.5 py-px text-[9px]">
                   本業
                 </span>
               ) : null}

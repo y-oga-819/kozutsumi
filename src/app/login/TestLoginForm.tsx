@@ -56,9 +56,9 @@ function TestLoginFormInner() {
     <form
       onSubmit={onSubmit}
       data-testid="e2e-login-form"
-      className="flex w-full max-w-[320px] flex-col gap-2 rounded-md border border-dashed border-bg-divider p-3"
+      className="border-bg-divider flex w-full max-w-[320px] flex-col gap-2 rounded-md border border-dashed p-3"
     >
-      <div className="font-jp text-[10px] text-fg-faint">E2E テスト用ログイン</div>
+      <div className="font-jp text-fg-faint text-[10px]">E2E テスト用ログイン</div>
       <input
         type="email"
         value={email}
@@ -66,7 +66,7 @@ function TestLoginFormInner() {
         placeholder="email"
         autoComplete="username"
         data-testid="e2e-login-email"
-        className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+        className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
       />
       <input
         type="password"
@@ -75,18 +75,18 @@ function TestLoginFormInner() {
         placeholder="password"
         autoComplete="current-password"
         data-testid="e2e-login-password"
-        className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+        className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
       />
       <button
         type="submit"
         disabled={pending}
         data-testid="e2e-login-submit"
-        className="flex h-9 items-center justify-center rounded bg-bg-elevated px-3 text-[12px] font-medium text-fg-emphasized hover:bg-bg-divider disabled:opacity-60"
+        className="bg-bg-elevated text-fg-emphasized hover:bg-bg-divider flex h-9 items-center justify-center rounded-sm px-3 text-[12px] font-medium disabled:opacity-60"
       >
         {pending ? "ログイン中..." : "ログイン"}
       </button>
       {error ? (
-        <p role="alert" className="text-[11px] text-accent-red">
+        <p role="alert" className="text-accent-red text-[11px]">
           {error}
         </p>
       ) : null}

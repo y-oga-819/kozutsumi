@@ -112,14 +112,14 @@ export function TopTaskCard({
   return (
     <div
       onClick={onClick}
-      className={`relative mx-4 mb-1 cursor-pointer overflow-hidden rounded-[10px] bg-bg-elevated py-3.5 pl-[14px] pr-3.5 transition-opacity duration-150 ${
+      className={`bg-bg-elevated relative mx-4 mb-1 cursor-pointer overflow-hidden rounded-[10px] py-3.5 pr-3.5 pl-[14px] transition-opacity duration-150 ${
         isBeingDragged ? "opacity-40" : "opacity-100"
       }`}
       style={{ border: `1px solid ${proj.color}40` }}
     >
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 top-0 w-[3px]"
+        className="absolute top-0 bottom-0 left-0 w-[3px]"
         style={{ background: proj.color }}
       />
       <div className="flex items-start gap-2">
@@ -137,17 +137,17 @@ export function TopTaskCard({
           {/* ----------- 上ゾーン: project + state badge + title + Timer + preview ----------- */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="h-2 w-2 rounded-full" style={{ background: proj.color }} />
-            <span className="font-jp text-[9px] text-fg-subtle">{proj.name}</span>
+            <span className="font-jp text-fg-subtle text-[9px]">{proj.name}</span>
             {isActive && (
               <span
                 aria-label="経過時間"
-                className="rounded-[3px] bg-accent-blue/15 px-1.5 py-px font-jp text-[9px] font-semibold tabular-nums text-accent-blue"
+                className="bg-accent-blue/15 font-jp text-accent-blue rounded-[3px] px-1.5 py-px text-[9px] font-semibold tabular-nums"
               >
                 ● {formatElapsed(elapsedSeconds)}
               </span>
             )}
             {isPaused && pauseReason && (
-              <span className="rounded-[3px] bg-fg-weak/15 px-1.5 py-px font-jp text-[8px] text-fg-weak">
+              <span className="bg-fg-weak/15 font-jp text-fg-weak rounded-[3px] px-1.5 py-px text-[8px]">
                 中断: {pauseReasonLabel(pauseReason)}
               </span>
             )}
@@ -158,7 +158,7 @@ export function TopTaskCard({
             )}
           </div>
           <div className="mt-1 flex items-start gap-2">
-            <div className="flex-1 font-jp text-[15px] font-semibold leading-[1.4] text-fg-strong">
+            <div className="font-jp text-fg-strong flex-1 text-[15px] leading-[1.4] font-semibold">
               {task.title}
             </div>
             <TimerControls
@@ -172,7 +172,7 @@ export function TopTaskCard({
             />
           </div>
           {preview && (
-            <div className="mt-1 truncate font-jp text-[10px] text-fg-weak">{preview}</div>
+            <div className="font-jp text-fg-weak mt-1 truncate text-[10px]">{preview}</div>
           )}
 
           {/* ----------- 下ゾーン: dep / ⤷ 親 / 合計 + progress | status pill -----------
@@ -227,11 +227,11 @@ function LowerZone({
   const showMetaRow = showProgress || showLeafParentStatusPill;
 
   return (
-    <div className="mt-3 space-y-1 border-t border-bg-border/60 pt-2">
+    <div className="border-bg-border/60 mt-3 space-y-1 border-t pt-2">
       {dep && (
         <div className="flex items-center justify-end">
           <span
-            className={`max-w-[180px] truncate rounded-[3px] px-1.5 py-px font-jp text-[8px] text-accent-amber ${
+            className={`font-jp text-accent-amber max-w-[180px] truncate rounded-[3px] px-1.5 py-px text-[8px] ${
               depImminent ? "bg-[#E85D0440] font-semibold" : "bg-[#E85D0415]"
             }`}
             title={`${dep.title} (${formatRelativeTime(dep.startTime, new Date(now))})`}
@@ -254,7 +254,7 @@ function LowerZone({
           {showProgress && progress && parentColor ? (
             <>
               {progress.totalMinutes !== null && (
-                <span className="font-jp text-[10px] tabular-nums text-fg-muted">
+                <span className="font-jp text-fg-muted text-[10px] tabular-nums">
                   合計 {fmtDuration(progress.totalMinutes)}
                 </span>
               )}
@@ -327,7 +327,7 @@ function TimerControls({
           type="button"
           onClick={stop(onStart)}
           aria-label="開始"
-          className="flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-transparent px-2.5 font-jp text-[11px] font-semibold"
+          className="font-jp flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-transparent px-2.5 text-[11px] font-semibold"
           style={{ border: `1.5px solid ${color}60`, color }}
         >
           <PlayIcon /> 開始
@@ -344,7 +344,7 @@ function TimerControls({
                 onClick={stop(() => onInterrupt(s.source))}
                 aria-label={s.ariaLabel}
                 title={s.ariaLabel}
-                className="flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-transparent px-2 font-jp text-[10px] font-semibold"
+                className="font-jp flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-transparent px-2 text-[10px] font-semibold"
                 style={{ border: `1.5px solid ${color}40`, color: "currentColor" }}
               >
                 <Icon />
@@ -368,7 +368,7 @@ function TimerControls({
           type="button"
           onClick={stop(onResume)}
           aria-label="再開"
-          className="flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-transparent px-2.5 font-jp text-[11px] font-semibold"
+          className="font-jp flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-transparent px-2.5 text-[11px] font-semibold"
           style={{ border: `1.5px solid ${color}60`, color }}
         >
           <PlayIcon /> 再開

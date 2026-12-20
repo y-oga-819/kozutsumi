@@ -49,12 +49,12 @@ export function LoginButton() {
         type="button"
         onClick={onSignIn}
         disabled={pending}
-        className="flex h-11 items-center justify-center gap-2 rounded-md bg-bg-elevated px-4 text-[13px] font-medium text-fg-emphasized transition-colors hover:bg-bg-divider disabled:opacity-60"
+        className="bg-bg-elevated text-fg-emphasized hover:bg-bg-divider flex h-11 items-center justify-center gap-2 rounded-md px-4 text-[13px] font-medium transition-colors disabled:opacity-60"
       >
         {pending ? "リダイレクト中..." : "Google でログイン"}
       </button>
       {error ? (
-        <p role="alert" className="text-[11px] text-accent-red">
+        <p role="alert" className="text-accent-red text-[11px]">
           {error}
         </p>
       ) : null}

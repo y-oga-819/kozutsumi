@@ -35,12 +35,12 @@ export function DoneList({ doneTasks, allTasks, onOpenDetail, onToggleDone }: Do
 
   return (
     <>
-      <div className="flex items-center gap-2 px-5 pb-2 pt-5">
-        <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-fg-faint">
+      <div className="flex items-center gap-2 px-5 pt-5 pb-2">
+        <span className="text-fg-faint text-[9px] font-semibold tracking-widest uppercase">
           done
         </span>
-        <div className="h-px flex-1 bg-bg-border" />
-        <span className="text-[9px] text-fg-faint">{doneTasks.length}</span>
+        <div className="bg-bg-border h-px flex-1" />
+        <span className="text-fg-faint text-[9px]">{doneTasks.length}</span>
       </div>
       <ul role="list" aria-label="完了済みタスク" className="m-0 list-none p-0 opacity-50">
         {items.map((item) => {
@@ -53,7 +53,7 @@ export function DoneList({ doneTasks, allTasks, onOpenDetail, onToggleDone }: Do
             <li key={item.id}>
               <div
                 onClick={() => onOpenDetail(task.id)}
-                className="mx-4 cursor-pointer border-b border-bg-elevated px-2.5 py-2"
+                className="border-bg-elevated mx-4 cursor-pointer border-b px-2.5 py-2"
               >
                 {/* Row 1: ProjectDot + title (line-through) + estimate + 戻す */}
                 <div className="flex items-center gap-2">
@@ -61,11 +61,11 @@ export function DoneList({ doneTasks, allTasks, onOpenDetail, onToggleDone }: Do
                     className="h-1.5 w-1.5 shrink-0 rounded-full opacity-70"
                     style={{ background: proj.color }}
                   />
-                  <span className="flex-1 truncate font-jp text-[12px] text-fg-weak line-through">
+                  <span className="font-jp text-fg-weak flex-1 truncate text-[12px] line-through">
                     {task.title}
                   </span>
                   {task.estimatedMinutes !== null && (
-                    <span className="text-[9px] tabular-nums text-fg-faint">
+                    <span className="text-fg-faint text-[9px] tabular-nums">
                       {fmtDuration(task.estimatedMinutes)}
                     </span>
                   )}
@@ -76,16 +76,16 @@ export function DoneList({ doneTasks, allTasks, onOpenDetail, onToggleDone }: Do
                       onToggleDone(task.id);
                     }}
                     aria-label={`${task.title} を未完了に戻す`}
-                    className="cursor-pointer rounded-[3px] border border-bg-divider bg-transparent px-1.5 py-0.5 font-jp text-[9px] text-fg-faint"
+                    className="border-bg-divider font-jp text-fg-faint cursor-pointer rounded-[3px] border bg-transparent px-1.5 py-0.5 text-[9px]"
                   >
                     戻す
                   </button>
                 </div>
                 {/* Row 2: ⤷ 親 + progress (currentIndex=0) — 子のみ */}
                 {parent && progress && parentColor && (
-                  <div className="ml-[14px] mt-1 flex items-center gap-2">
+                  <div className="mt-1 ml-[14px] flex items-center gap-2">
                     <span
-                      className="min-w-0 flex-1 truncate font-jp text-[9px]"
+                      className="font-jp min-w-0 flex-1 truncate text-[9px]"
                       style={{ color: `${parentColor}99` }}
                       title={`親: ${parent.title}`}
                     >

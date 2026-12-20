@@ -42,19 +42,19 @@ export function ProjectForm({ onSubmit, onClose }: ProjectFormProps) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
       <label className="flex flex-col gap-1">
-        <span className="font-jp text-[10px] text-fg-weak">名前</span>
+        <span className="font-jp text-fg-weak text-[10px]">名前</span>
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           autoFocus
-          className="rounded border border-bg-divider bg-bg-elevated px-3 py-2 text-[13px] text-fg-default outline-none focus:border-accent-blue"
+          className="border-bg-divider bg-bg-elevated text-fg-default focus:border-accent-blue rounded-sm border px-3 py-2 text-[13px] outline-hidden"
           placeholder="例: 転職活動"
         />
       </label>
 
       <div className="flex flex-col gap-1">
-        <span className="font-jp text-[10px] text-fg-weak">色</span>
+        <span className="font-jp text-fg-weak text-[10px]">色</span>
         <div className="flex flex-wrap gap-2">
           {DEFAULT_COLORS.map((c) => (
             <button
@@ -62,13 +62,13 @@ export function ProjectForm({ onSubmit, onClose }: ProjectFormProps) {
               key={c}
               onClick={() => setColor(c)}
               className={`h-7 w-7 rounded-full transition-all ${
-                color === c ? "ring-2 ring-offset-2 ring-offset-bg-primary" : ""
+                color === c ? "ring-offset-bg-primary ring-2 ring-offset-2" : ""
               }`}
               style={{ background: c, boxShadow: color === c ? `0 0 0 2px ${c}` : undefined }}
               aria-label={c}
             />
           ))}
-          <label className="flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-bg-divider">
+          <label className="border-bg-divider flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border">
             <input
               type="color"
               value={color}
@@ -79,7 +79,7 @@ export function ProjectForm({ onSubmit, onClose }: ProjectFormProps) {
         </div>
       </div>
 
-      <label className="flex items-center gap-2 font-jp text-[11px] text-fg-muted">
+      <label className="font-jp text-fg-muted flex items-center gap-2 text-[11px]">
         <input
           type="checkbox"
           checked={isPrimary}
@@ -89,7 +89,7 @@ export function ProjectForm({ onSubmit, onClose }: ProjectFormProps) {
       </label>
 
       {error ? (
-        <div className="rounded bg-[#ef444420] px-2 py-1.5 text-[11px] text-accent-red">
+        <div className="text-accent-red rounded-sm bg-[#ef444420] px-2 py-1.5 text-[11px]">
           {error}
         </div>
       ) : null}
@@ -98,14 +98,14 @@ export function ProjectForm({ onSubmit, onClose }: ProjectFormProps) {
         <button
           type="button"
           onClick={onClose}
-          className="rounded border border-bg-divider bg-transparent px-3 py-1.5 font-jp text-[11px] text-fg-subtle"
+          className="border-bg-divider font-jp text-fg-subtle rounded-sm border bg-transparent px-3 py-1.5 text-[11px]"
         >
           キャンセル
         </button>
         <button
           type="submit"
           disabled={pending}
-          className="rounded bg-accent-blue px-4 py-1.5 font-jp text-[11px] font-semibold text-fg-invert disabled:opacity-60"
+          className="bg-accent-blue font-jp text-fg-invert rounded-sm px-4 py-1.5 text-[11px] font-semibold disabled:opacity-60"
         >
           {pending ? "保存中..." : "追加"}
         </button>

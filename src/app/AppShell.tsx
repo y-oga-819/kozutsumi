@@ -217,13 +217,13 @@ export function AppShell({ initialView, aiEnabled, user }: AppShellProps) {
       <CorrectionFactorsProvider factors={correctionFactors}>
         <div className="relative select-none">
           {/* Header */}
-          <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-bg-elevated bg-bg-primary px-5 pb-3 pt-4">
-            <div className="font-jp text-[16px] font-bold -tracking-[0.02em]">
+          <div className="border-bg-elevated bg-bg-primary sticky top-0 z-50 flex items-center gap-3 border-b px-5 pt-4 pb-3">
+            <div className="font-jp text-[16px] font-bold tracking-[-0.02em]">
               <span className="text-accent-blue">kozu</span>
               <span className="text-fg-faint">tsumi</span>
             </div>
             <div className="flex-1" />
-            <div className="flex rounded-md bg-bg-elevated p-0.5">
+            <div className="bg-bg-elevated flex rounded-md p-0.5">
               {tabs.map((tab) => {
                 const active = view === tab.key;
                 return (
@@ -231,7 +231,7 @@ export function AppShell({ initialView, aiEnabled, user }: AppShellProps) {
                     key={tab.key}
                     href={tab.href}
                     className={`cursor-pointer rounded-[4px] px-3.5 py-1 text-[11px] font-medium no-underline ${
-                      active ? "bg-bg-divider text-fg-emphasized" : "bg-transparent text-fg-weak"
+                      active ? "bg-bg-divider text-fg-emphasized" : "text-fg-weak bg-transparent"
                     }`}
                   >
                     {tab.label}

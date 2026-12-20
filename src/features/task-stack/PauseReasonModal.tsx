@@ -25,17 +25,17 @@ export function PauseReasonModal({ onSelect, onClose }: PauseReasonModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="pause-reason-title"
-      className="fixed inset-0 z-[220] flex flex-col"
+      className="fixed inset-0 z-220 flex flex-col"
     >
-      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-[4px]" />
-      <div className="relative mt-auto flex animate-panel-slide-up flex-col rounded-t-2xl bg-bg-surface">
-        <div className="flex justify-center pb-1 pt-2.5">
-          <div className="h-[3px] w-8 rounded-[2px] bg-bg-divider" />
+      <div onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
+      <div className="animate-panel-slide-up bg-bg-surface relative mt-auto flex flex-col rounded-t-2xl">
+        <div className="flex justify-center pt-2.5 pb-1">
+          <div className="bg-bg-divider h-[3px] w-8 rounded-[2px]" />
         </div>
-        <div className="px-5 pb-5 pt-2">
+        <div className="px-5 pt-2 pb-5">
           <div
             id="pause-reason-title"
-            className="pb-3 font-jp text-[13px] font-semibold text-fg-emphasized"
+            className="font-jp text-fg-emphasized pb-3 text-[13px] font-semibold"
           >
             中断の理由
           </div>
@@ -45,10 +45,10 @@ export function PauseReasonModal({ onSelect, onClose }: PauseReasonModalProps) {
                 key={opt.value}
                 type="button"
                 onClick={() => onSelect(opt.value)}
-                className="flex items-center justify-between rounded-lg bg-bg-elevated px-4 py-3 text-left"
+                className="bg-bg-elevated flex items-center justify-between rounded-lg px-4 py-3 text-left"
               >
-                <span className="font-jp text-[13px] text-fg-strong">{opt.label}</span>
-                <span className="font-jp text-[10px] text-fg-weak">{opt.hint}</span>
+                <span className="font-jp text-fg-strong text-[13px]">{opt.label}</span>
+                <span className="font-jp text-fg-weak text-[10px]">{opt.hint}</span>
               </button>
             ))}
           </div>

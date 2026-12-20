@@ -50,7 +50,7 @@ export function ReauthBanner({ visible, onDismiss }: ReauthBannerProps) {
   return (
     <div
       role="alert"
-      className="flex items-center gap-3 border-b border-accent-red/40 bg-accent-red/10 px-4 py-2 text-[12px] text-fg-emphasized"
+      className="border-accent-red/40 bg-accent-red/10 text-fg-emphasized flex items-center gap-3 border-b px-4 py-2 text-[12px]"
     >
       <span className="flex-1">
         Google カレンダーの連携が失効しました。再連携すると同期が再開します。
@@ -59,7 +59,7 @@ export function ReauthBanner({ visible, onDismiss }: ReauthBannerProps) {
         type="button"
         onClick={onReauth}
         disabled={pending}
-        className="rounded bg-accent-red px-3 py-1 text-[11px] font-medium text-fg-invert transition-colors hover:opacity-90 disabled:opacity-60"
+        className="bg-accent-red text-fg-invert rounded-sm px-3 py-1 text-[11px] font-medium transition-colors hover:opacity-90 disabled:opacity-60"
       >
         {pending ? "リダイレクト中..." : "Google と連携し直す"}
       </button>
@@ -67,7 +67,7 @@ export function ReauthBanner({ visible, onDismiss }: ReauthBannerProps) {
         type="button"
         onClick={onDismiss}
         aria-label="バナーを閉じる"
-        className="text-fg-muted transition-colors hover:text-fg-emphasized"
+        className="text-fg-muted hover:text-fg-emphasized transition-colors"
       >
         ×
       </button>
